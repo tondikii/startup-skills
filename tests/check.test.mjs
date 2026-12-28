@@ -23,6 +23,9 @@ test('resource closure and broken graph controls', t=>{
   const file=put('references/b.md','OK')
   assert.equal(load().get('start').size,3)
   assert.throws(()=>check(root),/missing/)
+  put(entry,meta+'[guide][guide]\n\n[guide]: ../../references/missing.md')
+  assert.throws(load,/inline/)
+  put(entry,meta+'[guide](../../references/a.md)')
   put('references/b.md','[y](a.md)')
   assert.throws(load,/cycle/)
   for(const link of ['../../../outside','../../references/a.md#bad','%2e%2e/x','C:/bad','/bad']){

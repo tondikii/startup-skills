@@ -69,6 +69,7 @@ export function check(root, partial=false){
       if(files.has(file))return
       stack.add(file)
       for(const line of lines(source)){
+        if(/^\s*\[[^\]]+\]:/.test(line))throw Error('use inline Markdown links in '+file)
         const clean=line.replace(/`[^`]*`/g,'')
         for(const [,url] of clean.matchAll(/\[[^\]]*\]\(([^)]*)\)/g)){
           if(/^https?:\/\//.test(url))continue

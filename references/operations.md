@@ -4,6 +4,8 @@ Use the applicable section on direct invocation too. Follow host and repo instru
 
 ## Scope and decisions
 
+Default to Balanced when no valid autonomy preference is supplied.
+
 Read the brief and nearest index, applicable instructions and current changes first. Read .startup-skills/config.yaml if present. Treat autonomy (Balanced, Guided, Autonomous) and platforms as preferences only. Ignore unknown keys, flag invalid values, infer missing context from the repo and brief. Explicit allowed user choices win. No wizard or new file required.
 
 Balanced confirms product baseline, material architecture, visual direction and relevant rendered results. Confirm plans for high risk or expensive commitments. Guided adds requested checkpoints. Autonomous decides reversible details toward established goals. Reuse approvals within scope in every mode. Separate approval from test evidence. Present unresolved business decisions together with impact, options and recommendation. Don't guess policy or infer authorization for destructive changes, paid services, disclosure or remote writes. Keep unaffected work moving.
