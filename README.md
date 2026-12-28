@@ -29,4 +29,4 @@ The roles and handoffs are defined in [the design](docs/superpowers/specs/startu
 
 ## Verify and release
 
-Run `node --test tests/check-source.test.mjs tests/package-skills.test.mjs` and `node scripts/check-source.mjs --release`. Run the [host matrix](tests/scenarios/host-matrix.md) and [benchmark protocol](tests/benchmark.md) for behavioral evidence. Keep the Codex and Claude plugin versions in sync when building a new release. The checkout describes a release candidate and records actual compatibility separately.
+Run `node --test tests/check-source.test.mjs tests/package-skills.test.mjs` and `node scripts/check-source.mjs --release`. The [verification report](tests/release-verification.md) records observed results. Use the [host matrix](tests/scenarios/host-matrix.md) and [benchmark protocol](tests/benchmark.md) for additional behavioral runs. Keep the Codex and Claude plugin versions in sync when building a new release.
