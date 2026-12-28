@@ -1,10 +1,20 @@
 # startup-skills v1 implementation plan
 
-**For review · Branch `rebuild` · Repository `D:\Documents\skills\startup-skills`**
+**Approved and in execution · Branch `rebuild` · Repository `D:\Documents\skills\startup-skills`**
 
 Build a fresh English skill library that takes a web or mobile product from a brief to a verified application and handles small fixes with little overhead. A user should be able to switch sessions or hosts and continue from project artifacts. The strongest test is whether a fresh agent can consume the previous role's work, make the right decision, and demonstrate the result.
 
 The [v1 design specification](../specs/startup-skills-v1.md) and approved brainstorming decisions govern this plan. **Sections 9–11 are approved**, including the knowledge layers, language policy, distributions and evidence requirements. Their earlier proposal labels reflect the timing of the draft. This plan awaits review. Execution, staging, commits and external runs require the applicable authorization.
+
+## Execution record
+
+Owner approved T01–T27 including local commits. Only local tests and in-session Codex agents are authorized for model evaluation. No external model CLI calls, publication or deployment. The original review language below is historical.
+
+- T01 PASS. Starting c02cd59 tracked only .gitignore. Scoped commit 819c354 preserved both approved inputs. Detached work/v1-clean contained exactly three tracked files. Archive ce0b460 untouched.
+- T02 inventory and host notes in [host guide](../hosts/README.md). Live checks tracked separately.
+- T03–T04 PASS. f6fab57 and 3cc4290. Fixture controls twice per seed, graph checks including hard links, and metric controls passed. See [protocol](../../tests/scenarios/protocol.md).
+- T05–T16 sources in 3cc4290. T06 Quick price repair passed in an isolated app using explicit installed files. Other behavioral checks in progress. T17 awaits both engineers. T18–T19 local package build and 18 tests passed including interrupted portable transitions.
+- T20–T25 in progress or blocked by host access. T26 [protocol only](../../tests/scenarios/benchmark.md). No reference workflows invoked. T27 open. Resume by checking branch, installed content and observations before using prior evidence.
 
 ## Review map
 
