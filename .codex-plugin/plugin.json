@@ -1,0 +1,13 @@
+{
+  "name": "startup-skills",
+  "version": "0.1.0",
+  "description": "Build and maintain web and mobile applications with an adaptive engineering workflow.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Startup Skills",
+    "shortDescription": "Build and maintain web and mobile apps",
+    "longDescription": "Route app work through product discovery, architecture, design, implementation, and verification as needed.",
+    "category": "Developer Tools",
+    "defaultPrompt": "Use $start to build or maintain an application."
+  }
+}

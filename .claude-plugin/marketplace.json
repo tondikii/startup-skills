@@ -1,0 +1,11 @@
+{
+  "name": "startup-skills-local",
+  "owner": { "name": "startup-skills" },
+  "plugins": [
+    {
+      "name": "startup-skills",
+      "source": "./dist/claude",
+      "description": "Build and maintain web and mobile applications with an adaptive engineering workflow."
+    }
+  ]
+}
