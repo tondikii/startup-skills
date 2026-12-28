@@ -16,6 +16,8 @@ Owner approved T01–T27 including local commits. Only local tests and in-sessio
 - T05–T16 sources in 3cc4290. T06 Quick price repair passed in an isolated app using explicit installed files. Other behavioral checks in progress. T17 awaits both engineers. T18–T19 local package build and 18 tests passed including interrupted portable transitions.
 - T20–T25 in progress or blocked by host access. T26 [protocol only](../../tests/scenarios/benchmark.md). No reference workflows invoked. T27 open. Resume by checking branch, installed content and observations before using prior evidence.
 
+The current T01–T27 verdicts, reproduction commands, limitations and recovery actions are in [candidate evidence](../release-evidence.md). At source candidate 79af411, release readiness is BLOCKED. Resume with the open rows in that ledger.
+
 ## Review map
 
 | Milestone | Task range | What a reviewer should be able to see |
