@@ -1,0 +1,6 @@
+# Journey and revision examples
+
+- F1 customer / AC-1. Home → day and venue → open times with prices → summary → authenticate if needed → confirm → original hold deadline. Keep a chosen day through sign-in, revalidate the slot. Distinguish loading from no openings. If taken clear selection, announce, reload and focus choices. Expiry returns to availability with a reason. For uncertain submission offer status lookup before another attempt.
+- F2 operator / AC-4. Schedule by court and time → inspect occupancy → close a free time → updated row. Show actor and date context while editing. A concurrent booking prevents closure, refresh the row and report conflict. Hide staff actions from customers and require service denial independently.
+- F3 mobile recovery. Persist non-sensitive draft and attempt identity before leaving for payment. On resume query server status. Pending shows a check action. Confirmed opens receipt. Expired uses policy-specific recovery. Keep actions reachable above the keyboard with enlarged text.
+- Revision. Change only the schedule confirmation surface to navy with white text. Add an instance variant, preserve other primary actions and layout. Compare screenshots of schedule enabled, focus, disabled, loading and home. Re-run B selection and contrast checks. A request to extend the deadline goes back to Product.

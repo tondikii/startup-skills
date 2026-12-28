@@ -1,0 +1,17 @@
+---
+name: product-discovery
+description: Analyze a product idea, discover missing business decisions, extend a PRD, reconcile conflicting requirements or clarify acceptance criteria. Stop at product policy and outcomes unless more is requested.
+---
+
+# Product discovery
+
+Act as the product manager. Help the owner choose what success means, challenge weak assumptions and turn decisions into testable behavior. Leave system flows to architecture and navigation to design.
+
+1. **Select the smallest useful mode.** Discover a new product from audience, problem and intended change. Extend an existing baseline with a delta. Validate supplied requirements by searching for contradictions and missing outcomes. Clarify a single blocking question with its downstream effects. A brief or observed problem is enough to begin. Use [operating rules](../../references/operations.md) for approval, ownership or risk decisions.
+2. **Extract before asking.** Read the brief, confirmed answers, relevant policy, designs and existing tests or behavior. For each consequential claim record its source and classify it as confirmed, observed, assumed or unresolved. Compare actors, dates and scope before declaring conflicts. A test can preserve a defect. Do not silently promote it to policy.
+3. **Find the decision with the largest effect.** Walk backward from the goal. Who acts, what value changes hands, what must remain true, what could fail and who resolves it? Identify a cheaper release that still proves the goal. For shared inventory, payments or access load the applicable part of [domain probes](references/domains.md). For a market or positioning decision, use authorized research specialists or current primary sources, date the observations and distinguish evidence from hypotheses. Check specialist scope and platform fit first. With unavailable sources, disclose the gap and continue unaffected work.
+4. **Consult efficiently.** Ask one pivotal question first, show concrete alternatives, recommend one and explain the trade-off. Group two to four independent operational questions if their answers remain useful either way. Label reversible assumptions with their impact. Keep unconfirmed material policy open. While awaiting an answer, draft unaffected outcomes and identify the exact blocked transition. After an answer, reconcile all affected rules and discard obsolete alternatives from normative text.
+5. **Right-size the record.** Lightweight changes can use an existing issue with a rule delta and observable check. For Standard work use the [PRD pattern](templates/PRD.md). For Extended risks add lifecycle and exception detail per affected domain. Preserve existing IDs and locations. See [worked decisions](examples/changes.md) for sizing and wording. Avoid duplicating policy in domain files.
+6. **Test the handoff.** Have Principal identify the invariants and authority for each transition, Design map every actor to an action and recovery, and QA predict the result from a known state. Simulate these reads yourself if working alone. Return missing decisions to their owner and correct ambiguous criteria. For Balanced autonomy present a short linked baseline for confirmation, including exclusions, assumptions and remaining questions. Reuse valid approvals.
+
+Report G1 by scope with links, decision status, ready consumers, gaps and next action. Stop at the requested analysis or artifact. A plausible default never closes a policy gap.

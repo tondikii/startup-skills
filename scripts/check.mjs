@@ -28,15 +28,19 @@ function headings(body){
 export function check(root, partial=false){
   root=path.resolve(root)
   const inventory=new Map(),seen=new Set()
+  const verified=new Map()
   function safe(rel){
+    if(verified.has(rel))return verified.get(rel)
     if(!/^(skills|references)(\/|$)/.test(rel)||/[\\:%?#]/.test(rel))throw Error('unsafe path '+rel)
-    let p=root
-    for(const part of rel.split('/')){
+    const parent=path.posix.dirname(rel)
+    let p=parent==='.'?root:safe(parent)
+    for(const part of [path.posix.basename(rel)]){
       if(!part||part==='.'||part==='..'||!fs.readdirSync(p).includes(part))throw Error('missing '+rel)
       p=path.join(p,part)
       const st=fs.lstatSync(p)
       if(st.isSymbolicLink()||st.isFile()&&st.nlink>1||fs.realpathSync.native(p)!==path.join(fs.realpathSync.native(root),...path.relative(root,p).split(path.sep)))throw Error('alias '+rel)
     }
+    verified.set(rel,p)
     return p
   }
   function scan(dir){
