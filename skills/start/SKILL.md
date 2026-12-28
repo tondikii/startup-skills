@@ -6,7 +6,7 @@ description: Route a request to build a new web or mobile app, add a feature, fi
 # Start application work
 
 1. Read project instructions and the [workflow rules](../../references/workflow.md). Inspect the brief, repo and existing plan enough to select a route. State the route and the next concrete action.
-2. Apply the smallest path that satisfies the request. Use the host's skill loader by name, or read that skill from this installation. If a needed role is missing, request the full skill set or follow the applicable workflow steps directly and disclose the missing role.
+2. Apply the smallest path that satisfies the request. Use the host's skill loader by name. If a role is hidden from automatic selection, read its sibling `../<role>/SKILL.md` from this skill's installed directory. If a needed role is missing, request the full skill set or follow the applicable workflow steps directly and disclose the missing role.
 3. Honor confirmations already given. While a product decision or visual approval is pending, continue independent work within scope. Integrate slices as soon as their dependencies are ready and verify the actual changed behavior.
 
 | Route | First action | Follow-through |

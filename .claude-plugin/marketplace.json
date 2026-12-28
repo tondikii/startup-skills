@@ -1,6 +1,7 @@
 {
   "name": "startup-skills-local",
   "owner": { "name": "startup-skills" },
+  "metadata": { "description": "Local marketplace for the Startup Skills application workflow." },
   "plugins": [
     {
       "name": "startup-skills",

@@ -1,17 +1,33 @@
-import { lstat, mkdir, mkdtemp, readdir, rename, rm, rmdir, writeFile } from 'node:fs/promises';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { lstat, mkdir, mkdtemp, readdir, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkSource, isInside, readSourceFile, resolveResource, resourceLinks, skillFolders } from './check-source.mjs';
 
 const hosts = new Set(['portable', 'antigravity', 'opencode', 'codex', 'claude']);
-const codexStart = [
-  'interface:',
-  '  display_name: "Start application work"',
-  '  short_description: "Build or maintain web and mobile apps"',
-  'policy:',
-  '  allow_implicit_invocation: true',
-  '',
-].join('\n');
+
+function codexMetadata(id, implicit) {
+  const label = id === 'start' ? 'Start application work' : id.replaceAll('-', ' ');
+  return [
+    'interface:',
+    '  display_name: ' + JSON.stringify(label[0].toUpperCase() + label.slice(1)),
+    '  short_description: ' + JSON.stringify(id === 'start'
+      ? 'Build or maintain web and mobile apps'
+      : 'Application workflow: ' + label),
+    'policy:',
+    '  allow_implicit_invocation: ' + implicit,
+    '',
+  ].join('\n');
+}
+
+async function physicalPath(path) {
+  try {
+    return await realpath(path);
+  } catch (error) {
+    const parent = dirname(path);
+    if (error.code !== 'ENOENT' || parent === path) throw error;
+    return join(await physicalPath(parent), basename(path));
+  }
+}
 
 async function destinationExists(outputRoot) {
   try {
@@ -28,10 +44,11 @@ async function destinationExists(outputRoot) {
 
 export async function packageSkills({ sourceRoot, outputRoot, skillId, host = 'portable' }) {
   if (!hosts.has(host)) throw new Error('Unknown host: ' + host);
-  sourceRoot = resolve(sourceRoot);
+  sourceRoot = await realpath(sourceRoot);
   outputRoot = resolve(outputRoot);
   const sourceSkills = join(sourceRoot, 'skills');
-  if (isInside(sourceSkills, outputRoot) || isInside(outputRoot, sourceRoot)) {
+  const physicalOutput = await physicalPath(outputRoot);
+  if (isInside(sourceSkills, physicalOutput) || isInside(physicalOutput, sourceRoot)) {
     throw new Error('Destination must be separate from canonical skill sources.');
   }
   const emptyDestination = await destinationExists(outputRoot);
@@ -48,6 +65,7 @@ export async function packageSkills({ sourceRoot, outputRoot, skillId, host = 'p
   for (const id of selected) {
     const entry = join(sourceSkills, id, 'SKILL.md');
     const installDir = native ? join('skills', id) : id;
+    const implicit = skillId !== undefined || id === 'start';
     const visited = new Set();
 
     function installedPath(file) {
@@ -80,11 +98,15 @@ export async function packageSkills({ sourceRoot, outputRoot, skillId, host = 'p
           throw new Error(relative(sourceRoot, file) + ': cannot package ' + target + ' (' + error.message + ')');
         }
       }
+      if (file === entry && host === 'opencode' && !implicit) {
+        generated = generated.replace(/^(\uFEFF?---\r?\n[\s\S]*?)^---([ \t]*\r?)$/m,
+          '$1metadata:\n  opencode/autoinvoke: false\n---$2');
+      }
       files.set(destination, generated);
     }
 
     collect(entry);
-    if (host === 'codex' && id === 'start') files.set(join(installDir, 'agents', 'openai.yaml'), codexStart);
+    if (host === 'codex') files.set(join(installDir, 'agents', 'openai.yaml'), codexMetadata(id, implicit));
   }
 
   if (native) {

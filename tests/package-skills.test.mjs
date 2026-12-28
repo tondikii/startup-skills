@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +27,7 @@ test('installs twelve portable skills without editing canonical Markdown', async
   assert.deepEqual((await readdir(outputRoot)).sort(), names);
   assert.equal(await readFile(src, 'utf8'), before);
   assert.match(await readFile(join(outputRoot, 'start', 'SKILL.md'), 'utf8'), /support\/references\/workflow\.md/);
+  assert.match(await readFile(join(outputRoot, 'frontend-engineering', 'SKILL.md'), 'utf8'), /opencode\/autoinvoke: false/);
 });
 
 test('single-skill-install-resolves-assets after copying away from its package', async t => {
@@ -52,6 +53,7 @@ test('ships native plugin metadata and available Codex start invocation', async 
   assert.equal(codexMeta.name, 'startup-skills');
   assert.equal(codexMeta.version, claudeMeta.version);
   assert.match(await readFile(join(codex, 'skills', 'start', 'agents', 'openai.yaml'), 'utf8'), /allow_implicit_invocation: true/);
+  assert.match(await readFile(join(codex, 'skills', 'frontend-engineering', 'agents', 'openai.yaml'), 'utf8'), /allow_implicit_invocation: false/);
   assert.deepEqual(checkSource(codex, { expectedIds: names }), []);
   assert.deepEqual(checkSource(claude, { expectedIds: names }), []);
 });
@@ -83,4 +85,22 @@ test('rejects linked assets outside the source root', async t => {
   await writeFile(join(root, 'outside.md'), '# Outside');
   await writeFile(skill, '---\nname: start\ndescription: Sample skill.\n---\n[outside](../../../outside.md)');
   await assert.rejects(packageSkills({ sourceRoot: src, outputRoot: join(root, 'dest'), skillId: 'start' }), /outside the source root/);
+});
+
+test('rejects a destination alias that would write into canonical skills', async t => {
+  const root = await workspace(t);
+  const src = join(root, 'src');
+  const skill = join(src, 'skills', 'start', 'SKILL.md');
+  await mkdir(dirname(skill), { recursive: true });
+  await writeFile(skill, '---\nname: start\ndescription: Sample skill.\n---\n# Start');
+  const alias = join(root, 'alias');
+  try {
+    await symlink(join(src, 'skills'), alias, process.platform === 'win32' ? 'junction' : 'dir');
+  } catch (error) {
+    if (!['EPERM', 'EACCES', 'ENOSYS'].includes(error.code)) throw error;
+    t.skip('Creating a directory alias is unavailable in this environment');
+    return;
+  }
+  await assert.rejects(packageSkills({ sourceRoot: src, outputRoot: join(alias, 'new-release') }), /separate from canonical/);
+  assert.deepEqual(await readdir(join(src, 'skills')), ['start']);
 });
