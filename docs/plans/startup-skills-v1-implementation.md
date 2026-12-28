@@ -367,3 +367,7 @@ For each result, capture the task, case, source and package revision, host and m
 **Regression anchors.** The archived run exposed fragile reference access, hidden role discovery, invocation syntax drift, destination aliases, Git authorization gaps, preview slot mismatch, and stale completion claims. The corresponding checks are T04–T06, T09, T11, T17–T21. Old local test counts, manually generated apps, elapsed times, and screenshots cannot satisfy the new candidate's behavioral gates.
 
 **Review boundary.** Approval of this document settles the proposed work breakdown. Start implementation only when the user explicitly requests it. The first execution checkpoint is T01, followed by independent feasibility, fixture and shared-procedure work.
+
+### Follow-up checkpoint
+
+Source candidate 79af411 remains active. The [host-transfer checkpoint](../release-evidence.md#follow-up-checkpoint-for-host-transfer) records new Rally, existing-app, restricted handoff, design and host checks. Retain ignored work/ when switching hosts on this machine. First prove an explicit Antigravity maintenance route in a disposable workspace, then resume the open rows in the evidence ledger. Recheck Android against the corrected Rally server and keep the release BLOCKED until the required behavior, visual approvals and matched baselines are evidenced.
