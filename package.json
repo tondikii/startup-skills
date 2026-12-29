@@ -1,0 +1,18 @@
+{
+  "name": "rally-court-booking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Responsive badminton court booking demo with a controlled payment simulator.",
+  "scripts": {
+    "start": "node foundation.mjs",
+    "preview": "node foundation.mjs --preview",
+    "test": "node --test app-tests/api.test.mjs",
+    "check:preview": "node checks/preview-check.mjs",
+    "check:acceptance": "node checks/acceptance.mjs",
+    "check": "npm run test && npm run check:preview && npm run check:acceptance"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

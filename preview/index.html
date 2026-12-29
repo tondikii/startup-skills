@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Rally — Home and schedule preview</title>
+<link rel="stylesheet" href="/ui/styles.css">
+<link rel="stylesheet" href="/preview/preview.css">
+<body class="preview-body">
+<div id="app"></div>
+<footer class="preview-bar" aria-label="Design preview controls">
+  <div class="preview-bar-copy">
+    <span class="preview-badge">Design preview</span>
+    <span class="preview-note">Fixture data only. Nothing is sent to a server or charged.</span>
+  </div>
+  <div class="preview-bar-controls">
+    <label class="preview-field">
+      <span>Scenario</span>
+      <select id="scenario" aria-label="Preview scenario">
+        <option value="Normal">Normal</option>
+        <option value="Conflict">Conflict</option>
+        <option value="Sold out">Sold out</option>
+        <option value="Loading">Loading</option>
+        <option value="Offline">Offline</option>
+      </select>
+    </label>
+    <button id="reset" class="btn btn-secondary btn-sm preview-reset" type="button">Reset preview</button>
+  </div>
+</footer>
+<script type="module" src="/preview/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { createClient, key, scenarioConcurrentRaceAndCap, scenarioPaymentMatrix, scenarioPendingReassignmentAndFailure, scenarioPersistenceRestart, scenarioStaffAndAccess, slotsOf, startsAt, withFreshServer } from './scenarios.mjs'
+
+test('foundation serves seeded slots and read routes without test controls', async () => {
+  await withFreshServer('foundation', async ({ server }) => {
+    const client = createClient(server.base)
+    const slotsResponse = await client.get('/api/slots')
+    assert.equal(slotsResponse.status, 200)
+    assert.match(slotsResponse.headers.get('content-type'), /^application\/json/)
+    assert.equal(slotsResponse.headers.get('cache-control'), 'no-store')
+    const trusted = Number(slotsResponse.headers.get('x-server-time'))
+    assert.ok(Number.isFinite(trusted) && trusted > 0)
+    assert.deepEqual(Object.keys(slotsResponse.data), ['slots'])
+    assert.equal(slotsResponse.data.slots.length, 2)
+    const [first, second] = slotsResponse.data.slots
+    assert.deepEqual(Object.keys(first).sort(), ['available', 'closed', 'court', 'date', 'id', 'price', 'time', 'venue'])
+    assert.equal(first.id, 'S1')
+    assert.equal(first.venue, 'Rally Jakarta')
+    assert.equal(first.court, 'Court 1')
+    assert.equal(first.date, '2026-12-30')
+    assert.equal(first.time, '10:00')
+    assert.equal(first.price, 150000)
+    assert.equal(first.closed, false)
+    assert.equal(first.available, true)
+    assert.equal(second.id, 'S2')
+    assert.equal(second.time, '11:00')
+    assert.equal(second.available, true)
+
+    const time = await client.get('/api/time')
+    assert.equal(time.status, 200)
+    assert.equal(time.headers.get('cache-control'), 'no-store')
+    assert.ok(Number(time.headers.get('x-server-time')) > 0)
+    assert.deepEqual(Object.keys(time.data), ['now'])
+    assert.ok(time.data.now >= trusted)
+
+    const session = await client.get('/api/session')
+    assert.equal(session.status, 200)
+    assert.deepEqual(session.data, { actor: null })
+
+    const hold = await client.post('/api/holds', { slotId: 'S1', key: key() })
+    assert.equal(hold.status, 401)
+    assert.deepEqual(hold.data, { code: 'AUTH_REQUIRED' })
+    assert.equal(hold.headers.get('cache-control'), 'no-store')
+    assert.ok(Number(hold.headers.get('x-server-time')) > 0)
+
+    const clock = await client.post('/api/test/clock', { at: Date.now() })
+    assert.equal(clock.status, 404)
+    assert.deepEqual(clock.data, { code: 'NOT_FOUND' })
+    const payment = await client.post('/api/test/payments', { bookingId: 'x', outcome: 'success' })
+    assert.equal(payment.status, 404)
+    assert.deepEqual(payment.data, { code: 'NOT_FOUND' })
+
+    const missing = await client.get('/api/unknown')
+    assert.equal(missing.status, 404)
+    assert.deepEqual(missing.data, { code: 'NOT_FOUND' })
+  }, { testControls: false })
+})
+
+test('contract validation, origin policy and error envelopes', async () => {
+  await withFreshServer('validation', async ({ server, clock }) => {
+    const guest = createClient(server.base)
+    const a = createClient(server.base)
+
+    const plain = await guest.post('/api/login', undefined, { rawBody: '{"actor":"A"}', contentType: 'text/plain' })
+    assert.equal(plain.status, 400)
+    assert.deepEqual(plain.data, { code: 'INVALID' })
+    const malformed = await guest.post('/api/login', undefined, { rawBody: '{"actor":', contentType: 'application/json' })
+    assert.equal(malformed.status, 400)
+    assert.deepEqual(malformed.data, { code: 'INVALID' })
+    const arrayBody = await guest.post('/api/login', undefined, { rawBody: '[1,2]', contentType: 'application/json' })
+    assert.equal(arrayBody.status, 400)
+    assert.deepEqual(arrayBody.data, { code: 'INVALID' })
+    const extraLogin = await guest.post('/api/login', { actor: 'A', extra: true })
+    assert.equal(extraLogin.status, 400)
+    assert.deepEqual(extraLogin.data, { code: 'INVALID' })
+    const badActor = await guest.post('/api/login', { actor: '' })
+    assert.equal(badActor.status, 400)
+    assert.deepEqual(badActor.data, { code: 'INVALID' })
+    const noBody = await guest.post('/api/logout')
+    assert.equal(noBody.status, 400)
+    assert.deepEqual(noBody.data, { code: 'INVALID' })
+
+    await a.login('A')
+    const staff = createClient(server.base)
+    await staff.login('staff')
+    const badKey = await a.post('/api/holds', { slotId: 'S1', key: 'short' })
+    assert.equal(badKey.status, 400)
+    const missingKey = await a.post('/api/holds', { slotId: 'S1' })
+    assert.equal(missingKey.status, 400)
+    const unknownSlot = await a.post('/api/holds', { slotId: 'S9', key: key() })
+    assert.equal(unknownSlot.status, 404)
+    assert.deepEqual(unknownSlot.data, { code: 'NOT_FOUND' })
+    const extraHold = await a.post('/api/holds', { slotId: 'S1', key: key(), actor: 'B' })
+    assert.equal(extraHold.status, 400)
+    const badPay = await a.post('/api/pay', { id: 'missing', outcome: 'maybe' })
+    assert.equal(badPay.status, 400)
+    const noId = await a.post('/api/pay', { outcome: 'success' })
+    assert.equal(noId.status, 400)
+    const badStaff = await staff.post('/api/staff', { slotId: 'S1', closed: 'yes' })
+    assert.equal(badStaff.status, 400)
+    const badClock = await a.post('/api/test/clock', {})
+    assert.equal(badClock.status, 400)
+    const bothClock = await a.post('/api/test/clock', { at: Date.now(), advanceMs: 1 })
+    assert.equal(bothClock.status, 400)
+    const negativeAdvance = await a.post('/api/test/clock', { advanceMs: -1 })
+    assert.equal(negativeAdvance.status, 400)
+    const badDelivery = await a.post('/api/test/payments', { bookingId: 'missing', outcome: 'maybe' })
+    assert.equal(badDelivery.status, 400)
+    const missingBookingDelivery = await a.post('/api/test/payments', { bookingId: 'missing', outcome: 'success' })
+    assert.equal(missingBookingDelivery.status, 404)
+    assert.deepEqual(missingBookingDelivery.data, { code: 'NOT_FOUND' })
+
+    const crossOrigin = await fetch(server.base + '/api/time', { headers: { Origin: 'https://evil.example' } })
+    assert.equal(crossOrigin.status, 403)
+    assert.deepEqual(await crossOrigin.json(), { code: 'FORBIDDEN' })
+    assert.equal(crossOrigin.headers.get('cache-control'), 'no-store')
+    assert.ok(Number(crossOrigin.headers.get('x-server-time')) > 0)
+
+    const before = clock.current
+    const advance = await a.post('/api/test/clock', { advanceMs: 90000 })
+    assert.equal(advance.status, 200)
+    assert.equal(advance.data.now, before + 90000)
+    const back = await a.post('/api/test/clock', { at: before - 100000 })
+    assert.equal(back.status, 200)
+    assert.ok(back.data.now >= before + 90000)
+
+    const slots = await slotsOf(a)
+    assert.equal(slots.length, 2)
+  })
+})
+
+test('AC3 concurrent holds yield one winner and cap hold deadline at session start', async () => {
+  const summary = await scenarioConcurrentRaceAndCap()
+  assert.deepEqual(summary.race.statuses.sort((x, y) => x - y), [200, 409])
+  assert.equal(summary.cap.expiresAt, summary.cap.startedAt)
+  assert.equal(summary.cap.status, 'expired')
+})
+
+test('AC6 payment success, duplicate events, second charge refund and strict expiry refund', async () => {
+  const summary = await scenarioPaymentMatrix()
+  assert.equal(summary.before.status, 'confirmed')
+  assert.equal(summary.before.refunds, 1)
+  assert.equal(summary.before.charges, 2)
+  assert.deepEqual(summary.boundary.map(item => item.offset), [0, 1, 5000])
+  assert.ok(summary.boundary.every(item => item.status === 'expired' && item.refunds === 1))
+  assert.equal(summary.expiredFirst.status, 409)
+  assert.equal(summary.expiredFirst.code, 'EXPIRED')
+  assert.equal(summary.expiredFirst.refunds, 0)
+})
+
+test('AC7 pending payment expires for reassignment and failure releases inventory', async () => {
+  const summary = await scenarioPendingReassignmentAndFailure()
+  assert.equal(summary.pending.aStatus, 'expired')
+  assert.equal(summary.pending.aRefunds, 1)
+  assert.equal(summary.pending.bStatus, 'confirmed')
+  assert.equal(summary.failure.aStatus, 'failed')
+  assert.equal(summary.failure.bStatus, 'held')
+  assert.equal(summary.failure.refunds, 1)
+})
+
+test('AC4 AC5 staff controls and private member access', async () => {
+  const summary = await scenarioStaffAndAccess()
+  assert.equal(summary.closedConflict, 'UNAVAILABLE')
+  assert.equal(summary.foreign, 404)
+})
+
+test('persistence across restart keeps owners, refunds, deadlines and trusted clock', async () => {
+  const summary = await scenarioPersistenceRestart()
+  assert.equal(summary.aStatus, 'expired')
+  assert.equal(summary.aRefunds, 1)
+  assert.equal(summary.bStatus, 'held')
+  assert.equal(summary.bConfirmed, 'confirmed')
+  assert.equal(summary.charges, 2)
+  assert.equal(summary.refundedCharges, 1)
+  assert.equal(summary.monotonic, true)
+})
+
+test('startsAt helper resolves Asia/Jakarta seed times', async () => {
+  const response = await (async () => {
+    await withFreshServer('helper', async ({ server }) => {
+      const slots = await slotsOf(createClient(server.base))
+      assert.equal(startsAt(slots[0]), Date.parse('2026-12-30T03:00:00Z'))
+    })
+    return true
+  })()
+  assert.equal(response, true)
+})
