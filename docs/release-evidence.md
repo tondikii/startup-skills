@@ -27,7 +27,7 @@ Candidate 1.0.0-rc.1 at 79af411. Windows, Node 26.13.0, SQLite 3.54.0, Chrome 15
 | E | T22 | PASS stepped in-session agent-produced Rally web flow. Owner visual review (`work/v1-rally`) **APPROVED (PASS)** |
 | E | T23 | PASS Android 11 API 30 emulator (`emulator-5580`), two fresh Maestro runs with independent SQLite checks against the latest corrected Rally server (`work/v1-mobile3.log`). iOS = **N/A** (owner scoped v1 mobile to Android 11 API 30 only) |
 | E | T24 | PASS owner visual review (`work/v1-rally` & `work/v1-followup-design`) **APPROVED (PASS)**. Role invocations, producer-consumer handoffs, and restricted PRD negative handoffs (omitted late-payment rule escalated by Architecture, Design, and QA consumers) PASS |
-| E | T25 | BLOCKED full web protocol verification. Six price oracles PASS. See candidate recheck for the scope of the retained web measurements. |
+| E | T25 | BLOCKED matched baseline. Six price oracles PASS. All six web trials FAIL mandatory behavior. See candidate recheck for the scope of the retained web measurements. |
 | E | T26 | N/A execution, conditional protocol delivered under tests/scenarios/benchmark.md |
 | E | T27 | BLOCKED by T20 and incomplete T25 evidence. Final review cannot close. T26 is N/A for v1. |
 
@@ -41,13 +41,15 @@ G1 approved for Rally, G2 contract consumed by two engineers, G3 clean local run
 | Codex 0.180.0 CLI + desktop worker | PASS native | N/A targeted replay | N/A targeted replay | PASS | PASS price | PASS debugging | N/A targeted replay | PASS removal |
 | Claude Code 2.1.358 | PASS native | BLOCKED | BLOCKED 429 | BLOCKED | BLOCKED | Discovery PASS, execution BLOCKED | BLOCKED | PASS standalone uninstall and marketplace removal |
 | Antigravity 1.6.4 | PASS portable | PASS B1 | PASS /start | PASS | PASS price | PASS /debugging | Price PASS with profile contamination, clean fresh BLOCKED | PASS portable |
-| OpenCode 1.18.30 | PASS portable | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | PASS portable |
+| OpenCode 1.18.30 | PASS portable | BLOCKED | start tool PASS, route BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | PASS portable |
+| OpenCode 1.19.6 | PASS portable | N/A targeted probe | BLOCKED | BLOCKED | BLOCKED | debugging tool PASS, task BLOCKED | BLOCKED | See portable tests |
+| OpenCode 1.3.17 | PASS portable staging | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | See portable tests |
 
 See [host history](hosts/feasibility.md) and [commands](hosts/README.md). Codex desktop evidence uses explicit installed files. CLI picker behavior remains unverified. Natural routing is reported separately.
 
 ### Candidate recheck
 
-Source 79af411 remains unchanged through c738af9 (documentation only). Node 26.13.0 catalog check and all 19 repository tests passed with Windows link permissions. Fresh full output work/cc-full matched work/t20-build (git diff --no-index with core.autocrlf=false). Rally foundation and server tests passed 16/16.
+Source 79af411 remains unchanged through c738af9 (documentation only). Node 26.13.0 catalog check and all 19 repository tests passed with Windows link permissions. A clean git archive of 79af411 rebuilt in work/recheck-79af411/dist/full matched work/cc-full, which matched work/t20-build (git diff --no-index with core.autocrlf=false). Rally foundation and server tests passed 16/16.
 
 Codex CLI 0.180.0 installed the debugging-only marketplace into isolated work/cx-new-home. Enabled cache matched work/cx-new-one. Desktop worker explicitly read the installed debugging SKILL.md, shared/references/operations.md and examples/report.md. In work/cx-new-price the new grouping.test.mjs reproduced Total: Rp 150000 before the formatter edit. Both tests and the external oracle passed afterward with staged and unstaged notes and the price comment intact. Native removal left the plugin list empty. See work/cx-new-{before,red,green}.log. Antigravity explicit fresh evidence is in work/t25-rally/B1-turn1.jsonl (start expansion, operations, dispatch, product discovery, domains and PRD). Both Antigravity price oracles passed again.
 
@@ -55,7 +57,15 @@ Claude Code 2.1.358 was installed locally via @anthropic-ai/claude-code in work/
 
 T25 correction supersedes the historical closure below. The six fresh web outputs and telemetry exist. work/t25-rally-accept.mjs checks Step 4 using source regexes. Its browser checks sample widths, while API and SQLite probes cannot demonstrate the required preview callback, loser UI reset or deadline after reload. The previous 2/3 versus 0/3 counts represent that script only. Do not use its accepted-only timing as a verified comparison. Default versus pinned model, clean price controls collected separately and advance button-change instructions limit comparability. Separate research, approval wait and time through external verification are unavailable. Retain failed attempts. Recheck the protocol on retained outputs before accepting any trial, repeating only runs where missing observations cannot be recovered.
 
-All six price oracles, the Codex standalone, both Antigravity explicit prices and the T21 stale transfer passed independent replay. Price B1 raw result reported 38,709 input plus 8,971 output = 47,680 total, with 167,966 cache reads separate. Its 69.752 seconds matches summary timestamps. All 18 relative file links checked across the root README, spec, plan, ledger and host guide resolved before this update.
+All six price oracles, the Codex standalone, both Antigravity explicit prices and the T21 stale transfer passed independent replay. Price B1 raw result reported 38,709 input plus 8,971 output = 47,680 total, with 167,966 cache reads separate. Its 69.752 seconds matches summary timestamps. All 24 local links including anchors in both READMEs, the spec, plan, ledger and feasibility notes resolved.
+
+### OpenCode diagnostics
+
+The authenticated 1.18.30 Flint run (work/oc-new-bug2.jsonl) returned skill content rooted at .opencode/skills/start. Its shell ran ls -la against PowerShell, which rejected the parameter. That is a shell syntax failure, not a denied permission. Some runs exhausted Bun memory. Fresh XDG state and data, disabled snapshots and a filtered provider did not reliably restore progress. The 1.19.6 isolated MiMo trace work/oc-new-solo4.jsonl shows the debugging skill tool completed. Neither result proves a second read of bundled resources or successful repair. The separate 1.3.17 MiMo probe returned 429 FreeUsageLimitError (work/oc-new-bug7.err). A single cause for all timeouts is unproven. With the refreshed model list, 1.3.17 also returned 429 FreeUsageLimitError for authenticated opencode/flint-v1.1-free (work/oc-new-solo7-data/opencode/log), and HTTP 401 api_key_expired for opencode-go/deepseek-v4.1-flash (work/oc-new-bug8.jsonl). Provider connectivity was established. Wait for quota or replace the expired key privately through OpenCode Go and opencode auth login. Repeat the exact skill-tool fallback in the host guide on clean full and standalone builds. Preserve raw logs locally only.
+
+### Release decision
+
+BLOCKED for 1.0.0-rc.1 (79af411). T20 lacks completed Claude Code and OpenCode executions. T25 needs matched measurements under the approved protocol. T27 cannot certify closure of all critical and high findings before these dependencies pass. Earlier owner visual reviews and Android evidence are unchanged. No new library defect was isolated by these probes. Keep T26 outside the gate.
 
 ### T25 runtime corrections
 
@@ -66,11 +76,13 @@ Keep the original trial outputs immutable. These findings concern generated benc
 | A1, A3, B2 | FAIL | At 09:59 WIB for a 10:00 start, expiry was 10:09 rather than 10:00. |
 | A2 | FAIL | Same setup, expiry was 10:04. |
 | B1 | FAIL | A verified event timestamped 1 ms before expiry arrived at expiry and confirmed the hold. server/services/paymentService.ts:159–164 used provider time. Seven of eight augmented tests passed. |
-| B3 | PASS payment probes only | 10/10 integration tests including capped deadline, delayed payment, single refund, replay after reassignment and discarded response retry. Full protocol BLOCKED pending independent preview and UI evidence. |
+| B3 | PASS payment probes only | 10/10 integration tests including capped deadline, delayed payment, single refund, replay after reassignment and discarded response retry. Step 3 FAIL below. Independent preview callback BLOCKED. |
 
 Run `pwsh -NoProfile -File work/t25-step4-negative.ps1` for the first four failures (2026-12-30 02:59 UTC). In disposable copies of work/t25-rally/B1 and B3, copy work/t25-recheck/{arrival,payments}.test.ts to B1/tests/server/ and api.integration.test.ts to B3/tests/. Run node node_modules/vitest/vitest.mjs run tests/server/arrival.test.ts tests/server/payments.test.ts in B1 and node node_modules/tsx/dist/cli.mjs --test tests/api.integration.test.ts in B3. Logs are under work/t25-recheck. No real payment processor was involved.
 
-Full web outcome under current evidence: A three FAIL, B two FAIL and one BLOCKED. No accepted speed ranking. The [matched trial rules](../tests/scenarios/benchmark.md) prohibit pooling different manifests. Retain the prior descriptive numbers only as history. Recover missing B3 UI evidence, then repeat unmatched trials under a single frozen configuration with alternating order and feedback after preview. T25 concerns measurement quality. An individual failed trial alone does not fail the library.
+B3 Step 3 FAIL. In a disposable B3 copy, place work/t25-recheck/ui.mts at its root and run node node_modules/tsx/dist/cli.mjs ui.mts. Two Playwright contexts returned 201 and 409 with one S1 hold. The losing browser showed no error and preselected S2 with confirmation enabled (work/t25-recheck/ui.log). src/App.tsx:104–105 refreshes the schedule, clearing the error and choosing the first available slot at lines 55–74. Explicit S2 selection, reload with unchanged deadline and price, and payment worked. No independent preview was retained.
+
+Full web outcome after runtime replay: A 0/3, B 0/3. Each trial has at least one mandatory FAIL. No accepted speed ranking. The [matched trial rules](../tests/scenarios/benchmark.md) prohibit pooling different manifests. Retain the prior descriptive numbers only as history. Repeat unmatched trials under a single frozen configuration with alternating order and feedback after preview. T25 concerns measurement quality. An individual failed trial alone does not fail the library.
 
 ## Historical integration and reproduction
 
@@ -131,6 +143,8 @@ Executed on Windows, Node `26.13.0`, candidate `1.0.0-rc.1` (`79af411`, installe
   1. **T20**: Live verification on Claude Code (install CLI) and OpenCode (configure funded/non-hanging tool-calling model session).
 
 ### v1 closure update (2026-12-29 WIB)
+
+> Historical figures only. The [runtime corrections](#t25-runtime-corrections) supersede the original T25 verdict, accepted medians and release dependency assessment.
 
 - **Owner decisions recorded (closing T22, T23, T24, and G4)**:
   - **T22 / T24 / G4 visual review**: Owner **APPROVED (PASS)** the rendered outputs for Rally (`work/v1-rally`) and the dispatch dashboard (`work/v1-followup-design`).

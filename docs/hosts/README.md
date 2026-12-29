@@ -35,6 +35,8 @@ claude plugin install startup-skills@startup-local --scope project
 claude plugin list
 ```
 
+For a disposable trial, set `$env:CLAUDE_CONFIG_DIR` to a new absolute directory in the trial shell before adding the marketplace. Project scope still uses a profile marketplace. Run `claude auth status` in that same environment and confirm model access with a minimal synthetic prompt. A configured token can still receive HTTP 429. For a clean profile use `claude auth login` with an authorized account. Keep secrets out of traces. The CLI initialization event with `-p --verbose --output-format stream-json` lists discovered skills. Check subsequent tool events and the final error flag even if the result subtype says success.
+
 Verify the installed version, then use [namespaced invocation](https://code.claude.com/docs/en/skills) in a new session, `/startup-skills:start` or `/startup-skills:debugging`. If the skill is missing, check project trust and plugin enablement under `/plugin`. [Remove](https://code.claude.com/docs/en/plugins/install) with `claude plugin uninstall startup-skills@startup-local --scope project`, then `claude plugin marketplace remove startup-local` if unused elsewhere. For update, recovery or rollback repeat the local install from the desired immutable build. Verify local marketplace scope before changing a shared profile.
 
 ## Antigravity
@@ -44,6 +46,8 @@ Check `agy --version`. Install [workspace skills](https://antigravity.google/doc
 ## OpenCode
 
 Check `opencode --version`. Use host `opencode` below for `.opencode/skills`. In the app directory, `opencode debug skill --pure` can show resolved locations in the tested CLI. The [current skills documentation](https://opencode.ai/docs/skills/) describes `@start` or `@debugging`. If the installed client differs, ask “Use the skill tool to load the exact ID start, read its linked operating rules, then route this task.” Check the tool call, effective agent's skill permission and path. The supporting file sample may be incomplete. OpenCode also scans compatibility folders, so avoid parallel Antigravity and OpenCode installs in the same checkout.
+
+Use a fresh session and inspect the emitted tool events with the CLI run options --pure --format json --model PROVIDER/MODEL. Confirm the base directory from the skill result and a separate read of a linked file. On Windows check whether the effective shell accepts the requested flags. If a run stalls, distinguish a runtime memory failure from a provider retry in local logs. A listed account can have an expired key (401) and a free model can hit its quota (429). Replace expired credentials through the provider console and the CLI auth login prompt, or wait for an available quota. Never commit raw provider logs.
 
 ## Portable install, upgrade, rollback, removal
 
@@ -58,4 +62,4 @@ node scripts/portable.mjs HOST APP dist/full -
 
 The old build is your receipt. Verify the application files against that build and inventory. The tool refuses edited roles and direct conflicts and rolls back caught write errors. It leaves unrelated skills and settings alone. Keep support files inside each role. If the process is killed, preserve `.startup-skills-transition` outside version control. Compare active roles and `old-*` / `new-*` directories there with both builds. Back up any differences. Move only matching new roles out of discovery, restore previous roles from `old-*` or the previous build, then move the transition directory outside the workspace. Verify each restored file and restart the host. Do not run a second installer during recovery.
 
-See [local observations](feasibility.md) for command status and limits.
+See the [current matrix](../release-evidence.md#host-matrix) and [original observations](feasibility.md) for command status and limits.

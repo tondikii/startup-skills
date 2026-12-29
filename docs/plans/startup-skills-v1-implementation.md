@@ -8,7 +8,7 @@ The [v1 design specification](../specs/startup-skills-v1.md) and approved brains
 
 ## Execution record
 
-Latest checkpoint (supersedes earlier status below). T20 BLOCKED on unchanged 79af411. Codex standalone passed. Claude Code 2.1.358 installed and discovered all 12 namespaced entries. The configured Claude provider rejected model calls with 429/1113. T27 awaits T20 and corrected T25 runtime evidence. The previous web Step 4 score used source matching. See the [host matrix](../release-evidence.md#host-matrix).
+Latest checkpoint (supersedes earlier status below). T20 BLOCKED on unchanged 79af411. Codex standalone passed. Claude Code 2.1.358 installed and discovered all 12 namespaced entries. The configured Claude provider rejected model calls with 429/1113. OpenCode loaded start and debugging separately, then live completion was blocked by free limits and an expired Go key. T27 awaits T20 and comparable T25 baselines. Runtime replay corrected the source-based Step 4 score. B1 failed delayed delivery and B3 failed browser conflict recovery. Neither condition has an accepted web run. See the [host matrix](../release-evidence.md#host-matrix).
 
 Owner approved T01–T27 including local commits. The owner subsequently authorized official host CLIs and synthetic external sessions within existing quotas for T20 and T27. No publication or deployment. The original review language below is historical.
 
