@@ -1,19 +1,90 @@
 # startup-skills
 
-startup-skills is a library of twelve English-language Agent Skills for building and maintaining web and mobile applications. Each skill gives your coding agent a workflow, supporting guidance and verification criteria. The `start` skill routes a request to the relevant roles. For a small fix, it keeps the work focused on reproduction, repair and verification.
+**Give your coding agent a workflow for building and maintaining web and mobile apps.**
 
-## Try the preview
+Describe the outcome you want. The `start` skill picks the smallest workflow that fits the job. A receipt formatting bug gets a focused regression test. A new checkout flow brings product decisions, interface design, API contracts, and end-to-end tests into the same conversation.
 
-`1.0.0-rc.1` covers Codex and Antigravity. Use the [installation guide](docs/hosts/README.md) to build with Node 26 from the release tag and install into the host you use for your application. Choose the full package for `start` and all twelve roles, or a standalone package for a single specialist. Project configuration is optional.
+[Quick start](#quick-start) · [Example workflow](#two-players-one-court) · [All 12 skills](#skill-directory) · [Release notes](docs/release-notes.md)
 
-| Host | Install | Invoke |
-| --- | --- | --- |
-| Codex | Add the local marketplace and enable the plugin. | Ask Codex to read `<installedPath>/skills/start/SKILL.md` and follow its linked resources. Replace `start` with the installed role for a standalone package. |
-| Antigravity | Install the portable package into the application's `.agents/skills`. | Use `/start` for the full package or the installed role's command, such as `/debugging`. |
+> **1.0.0-rc.1 preview** · Verified on Codex desktop and Antigravity CLI with explicit skill invocation. [See what was tested](docs/release-evidence.md#rc1-preview-verification).
 
-In your application workspace, invoke the skill and describe the outcome you want. For example, use `start` with “Build a responsive booking app. Show me a reviewable schedule preview before integrating checkout.” For a focused repair, invoke `debugging` with “Fix the receipt showing Rp 150000 instead of Rp 150.000. Keep the public API and verify the fix.”
+## What do you want to build?
 
-## Skills
+| Start with | Try asking your agent |
+| --- | --- |
+| **New app** · `start` | Build a badminton court booking app. Let me try the home page and schedule on my phone before we integrate checkout. |
+| **Existing app** · `start` | Add offline equipment scanning to our Android app. Follow our existing sync conventions and test what happens if the app closes mid-scan. |
+| **Design only** · `ui-ux-design` | Use my screenshots as references. Show me an interactive rescheduling flow with empty and conflict states. Stop for feedback. |
+| **Bug fix** · `debugging` | The receipt shows Rp 150000 instead of Rp 150.000. Reproduce it through the receipt screen, fix the display, and verify the amount charged stays the same. |
+| **Resume work** · `onboarding` | Compare the checkout plan with the current branch and test results. Which parts can we safely pick up today? |
+
+You can start in an existing repository even if it has never used these skills. The agent reads local conventions, current changes, and the resources relevant to the task. Project configuration is optional.
+
+## Quick start
+
+Use **Git and Node.js 26** to build the tagged preview in a fresh checkout. The build uses only Node core modules. Keep this checkout separate from your application.
+
+```sh
+git clone --branch v1.0.0-rc.1 --depth 1 https://github.com/tondikii/startup-skills.git
+cd startup-skills
+mkdir dist
+node scripts/check.mjs
+node scripts/package.mjs dist/full
+```
+
+Choose one host below. Run the install commands from the checkout, then open **your application** in the host.
+
+### Codex
+
+```sh
+codex plugin marketplace add ./dist/full/codex --json
+codex plugin add startup-skills@startup-local --json
+```
+
+Copy `installedPath` from the result. In Codex desktop, replace the placeholder in this prompt with that path.
+
+```text
+Read <installedPath>/skills/start/SKILL.md and follow its linked resources.
+Inspect this app's booking flow. Show me where two users could claim
+the same slot and propose a regression test. Stop before editing.
+```
+
+### Antigravity
+
+Close Antigravity and replace the example path with your existing application directory.
+
+```sh
+node scripts/portable.mjs antigravity "/absolute/path/to/your-app" - dist/full
+```
+
+Reopen the app, check `/skills`, and try the same task.
+
+```text
+/start Inspect this app's booking flow. Show me where two users could
+claim the same slot and propose a regression test. Stop before editing.
+```
+
+**Want just one skill?** Build `node scripts/package.mjs dist/one debugging` and substitute `dist/one` for `dist/full` during installation. Invoke `debugging` directly. Full and standalone editions share an ID. [Switch editions, update, or uninstall](docs/hosts/README.md).
+
+## Two players, one court
+
+Imagine two players tapping **Reserve** for the last court at 7 PM. What should the second player see? That question connects a product rule to a test you can watch run.
+
+| Stage | What the next person or agent can use |
+| --- | --- |
+| [Product discovery](skills/product-discovery/templates/PRD.md) | An acceptance criterion that only one player can hold the slot and the other can choose again. |
+| [Architecture](skills/architecture/examples/decisions.md) | A reservation contract with a slot ID, a retry key, and two concrete responses — `201` for the hold and `409 SLOT_UNAVAILABLE` for the conflict. |
+| [UI/UX design](skills/ui-ux-design/templates/design.md) | An interactive schedule using reusable components. After a conflict, keep the date and message visible, clear the selection, and disable confirmation until another slot is chosen. |
+| [Engineering](skills/planning/examples/slices.md) | Backend tests race two requests against storage. Frontend tests exercise the same conflict response with a fixture. Both teams share the contract. |
+| [QA](skills/qa-engineering/references/journeys.md) | Two real sessions compete for the slot. Check that storage has one owner and the other player can book a different court. |
+
+Architecture, design, and test planning can begin together once the product rules are clear. With authorized subagents, backend and frontend can work in parallel once they agree on the contract and own separate files. A single agent can follow the same handoffs sequentially. Both paths meet at the integrated test.
+
+For a small, reversible fix, the agent can go straight from reproduction to repair and verification. If the receipt bug changes the amount charged, the [risk and approval rules](references/operations.md#scope-and-decisions) call for a closer look.
+
+## Skill directory
+
+Use `start` when you want the agent to coordinate work. Pick a specialist when you already know the deliverable. Each link opens the instructions the agent reads.
 
 | Skill | Use it to |
 | --- | --- |
@@ -30,10 +101,23 @@ In your application workspace, invoke the skill and describe the outcome you wan
 | [debugging](skills/debugging/SKILL.md) | Reproduce a failure, isolate its cause and verify the repair. |
 | [onboarding](skills/onboarding/SKILL.md) | Understand an existing project or resume work from its artifacts. |
 
-## Release status and contributing
+## Working with your agent
 
-See the [preview notes](docs/release-notes.md) and [verification record](docs/release-evidence.md#rc1-preview-verification). T20, T25 and T27 remain BLOCKED. Claude Code and OpenCode have partial evidence and are outside this preview.
+- **Choose your checkpoints.** The default `Balanced` mode asks for input on product scope, major technical choices, visual direction, and rendered results. [Guided and Autonomous modes](references/operations.md#scope-and-decisions) adjust how often you step in.
+- **Review the UI early.** Bring your own references or ask for [visual research](skills/ui-ux-design/references/research.md). Try representative screens in the chosen stack, give feedback, and reuse approved components during integration.
+- **Ask for evidence.** Have the agent report what ran, what used fixtures, and what remains unverified. For new projects, the [journey guide](skills/qa-engineering/references/journeys.md) covers Playwright for web and Maestro for mobile.
 
-Canonical sources live in `skills/` and `references/`. Run `node scripts/check.mjs` with Node 26 to validate the resource graphs. See the [design specification](docs/specs/startup-skills-v1.md) and [implementation plan](docs/plans/startup-skills-v1-implementation.md) for development context.
+## Preview scope
 
-The default `main` branch contains the current preview and its development history. Earlier experiments are preserved in the [pre-rebuild archive](https://github.com/tondikii/startup-skills/tree/archive/pre-rebuild). The `rebuild` branch records the preview preparation work.
+Codex desktop and Antigravity CLI completed the receipt regression with full and standalone installs. Claude Code and OpenCode have partial verification. The full booking benchmark remains open, so there is no accepted speed comparison. See the [release notes](docs/release-notes.md) and [verification record](docs/release-evidence.md#rc1-preview-verification).
+
+## Contributing
+
+Edit the canonical [skills](skills/) and [shared references](references/). With Node 26, check the linked resources and run the repository tests from the root.
+
+```sh
+node scripts/check.mjs
+node --test tests/*.test.mjs tests/fixtures/*.test.mjs tests/scenarios/*.test.mjs
+```
+
+Read the [design specification](docs/specs/startup-skills-v1.md) and [implementation plan](docs/plans/startup-skills-v1-implementation.md) for project decisions. The default branch is `main`. The `rebuild` branch records preview preparation, and the [archive](https://github.com/tondikii/startup-skills/tree/archive/pre-rebuild) preserves earlier experiments.
