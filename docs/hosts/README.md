@@ -11,6 +11,25 @@ For a first install, follow the [quick start](../../README.md#quick-start). This
 
 See the [verification record](../release-evidence.md#rc1-preview-verification) for tested versions and provider limitations.
 
+## Universal bundle
+
+Use the current main branch for this format. The tagged preview predates it. From a fresh checkout with Node 26, run:
+
+~~~sh
+mkdir dist
+node scripts/package.mjs dist/full
+~~~
+
+Copy the entire `dist/full/universal` directory to a location the agent can read. The receiving machine only needs a Markdown reader for the instructions.
+
+- **Skill discovery** — register the bundle's skills directory or import each child folder with its SKILL.md and resources intact. Check for existing names before importing.
+- **File access** — ask the agent to follow START.md in the copied directory while working in your application. For a workspace-only agent, place the bundle in an unused application-local folder.
+- **Chat or attachments** — provide START.md, then supply the selected SKILL.md and requested references with their relative paths. Provide project files and test output when the agent lacks tools.
+
+For a single specialist, build with `node scripts/package.mjs dist/one debugging` and use dist/one/universal instead. To update, point the harness to a fresh copy. To uninstall, unregister the copy and remove only its files.
+
+To smoke-test the full bundle, ask the agent to route a receipt formatting bug, identify the debugging entry file and read one linked reference without editing the app. Confirm the paths resolve inside the copy. Native discovery and execution depend on the harness.
+
 ## Build an edition
 
 From a fresh checkout of `v1.0.0-rc.1`, use Node 26. Create `dist` once. Each build requires a new output directory under an existing parent.

@@ -42,6 +42,15 @@ test('relocated full and standalone packages preserve closure, anchors, source a
   const single = join(dir, 'single')
   build(src, single, { only: 'start' })
   fs.renameSync(src, join(dir, 'hidden'))
+  for (const [directory, expected] of [[out, [...ids].sort()], [single, ['start']]]) {
+    const guide = fs.readFileSync(join(directory, 'universal', 'START.md'), 'utf8')
+    const links = [...guide.matchAll(/^- \[(.+?)\]\((.+?)\)/gm)]
+    assert.deepEqual(links.map(match => match[1]), expected)
+    for (const [, id, file] of links) {
+      assert.equal(file, 'skills/' + id + '/SKILL.md')
+      assert.ok(fs.existsSync(join(directory, 'universal', file)))
+    }
+  }
   for (const [host, subdir] of Object.entries(roots)) {
     const inventory = json(join(out, host, 'inventory.json'))
     assert.equal(inventory.version, version)

@@ -11,7 +11,8 @@ export const roots = {
   codex: 'plugins/startup-skills',
   claude: 'plugins/startup-skills',
   antigravity: '.agents',
-  opencode: '.opencode'
+  opencode: '.opencode',
+  universal: '.'
 }
 
 export function plainDirectory(input) {
@@ -28,6 +29,26 @@ export function plainDirectory(input) {
 function create(file, content) {
   fs.mkdirSync(path.dirname(file), { recursive: true })
   fs.writeFileSync(file, content, { flag: 'wx' })
+}
+
+function writeGuide(base, ids) {
+  const entry = ids.includes('start') ? 'start' : ids[0]
+  const lines = [
+    '# startup-skills',
+    '',
+    'Work in the target application. Begin with [' + entry + '](skills/' + entry + '/SKILL.md) or the requested specialist.',
+    'Load only the skills needed for the task. Resolve each link relative to the file containing it.',
+    'Use the links below when native skill invocation is unavailable. Work sequentially unless delegation is available and authorized.',
+    'Ask for missing files by path. Report any checks you cannot run.',
+    ''
+  ]
+  for (const id of ids) {
+    const file = 'skills/' + id + '/SKILL.md'
+    const body = fs.readFileSync(path.join(base, file), 'utf8')
+    const description = body.match(/^description: (.+)$/m)[1]
+    lines.push('- [' + id + '](' + file + ') — ' + description)
+  }
+  create(path.join(base, 'START.md'), lines.join('\n') + '\n')
 }
 
 function metadata(host, directory, ids, tag) {
@@ -89,6 +110,7 @@ export function build(source, output, { only, partial = false, tag = version, be
           create(path.join(base, 'skills', id, local(id, file)), render(src, id, file))
         }
       }
+      if (host === 'universal') writeGuide(base, chosen)
       const result = check(base, partial || Boolean(only))
       for (const id of chosen) {
         const files = result.get(id)
