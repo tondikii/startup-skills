@@ -22,27 +22,28 @@ Candidate 1.0.0-rc.1 at 79af411. Windows, Node 26.13.0, SQLite 3.54.0, Chrome 15
 | C | T16 | PASS Playwright detected swapped ID, repeat in reverse order passed. Seeded gateway FAIL on first cold invocation, retry passed on both clean seeds, recorded as flaky |
 | C | T17 | PASS concurrent and serial reservation outcomes and additive closed field recheck. See timing below |
 | D | T18–T19 | PASS deterministic clean build and 48 standalone host outputs, dependency closure and portable lifecycle controls. Host behavior tracked under T20 |
-| D | T20 | BLOCKED full four-host matrix. Codex explicit desktop route and Antigravity `agy 1.6.4` live explicit `/start`, standalone `/debugging`, installed supporting-file reads, price oracle, and portable lifecycle PASS; Antigravity natural routing recorded separately. Claude Code CLI and OpenCode live session remain BLOCKED |
+| D | T20 | BLOCKED full four-host matrix. Codex explicit desktop route and Antigravity `agy 1.6.4` live explicit `/start`, standalone `/debugging`, installed supporting-file reads, price oracle, and portable lifecycle PASS; Antigravity natural routing recorded separately. Claude Code model access and OpenCode completion remain BLOCKED |
 | D | T21 | PASS local maintenance, legacy refactor, migration recovery, and synthetic cross-host transfer (`Codex 0.180.0-alpha.5.1` → `Antigravity agy 1.6.4` on `stale`, external oracle PASS) |
 | E | T22 | PASS stepped in-session agent-produced Rally web flow. Owner visual review (`work/v1-rally`) **APPROVED (PASS)** |
 | E | T23 | PASS Android 11 API 30 emulator (`emulator-5580`), two fresh Maestro runs with independent SQLite checks against the latest corrected Rally server (`work/v1-mobile3.log`). iOS = **N/A** (owner scoped v1 mobile to Android 11 API 30 only) |
 | E | T24 | PASS owner visual review (`work/v1-rally` & `work/v1-followup-design`) **APPROVED (PASS)**. Role invocations, producer-consumer handoffs, and restricted PRD negative handoffs (omitted late-payment rule escalated by Architecture, Design, and QA consumers) PASS |
-| E | T25 | PASS matched baselines on `agy 1.6.4` clean profile (`superpowers` disabled during runs and re-enabled afterward). Maintenance (`price`) 3x A/B: 3/3 PASS per condition (`work/t25-price`, `work/t25-price-clean`). Fresh web (`rally`) 3x A/B (`work/t25-rally`, uniform external Playwright + HTTP + independent SQLite acceptance `work/t25-rally-accept.mjs`): Steps 1–3 passed 6/6; full protocol Steps 1–4 passed **2/3** in Condition B (`B1`, `B3`) vs **0/3** in Condition A (`A1`–`A3`), with prior failed model-executor attempts retained in `work/t25-rally/failed-attempts/` |
+| E | T25 | BLOCKED full web protocol verification. Six price oracles PASS. See candidate recheck for the scope of the retained web measurements. |
 | E | T26 | N/A execution, conditional protocol delivered under tests/scenarios/benchmark.md |
-| E | T27 | BLOCKED solely on T20 (Claude Code CLI & OpenCode live session). All other v1 tasks (T01–T19, T21–T25) and gates (G1–G7 web & Android) are PASS |
+| E | T27 | BLOCKED by T20 and incomplete T25 evidence. Final review cannot close. T26 is N/A for v1. |
 
 G1 approved for Rally, G2 contract consumed by two engineers, G3 clean local runbook read, G4 preview and integrated Chrome inspections **APPROVED (PASS)** by owner, G5 executable slices, G6 observed integration with scoped review corrections, G7 web and Android scenario evidence. Product R3 → AC3 → Schedule selection → POST /api/holds → SQLite claim → acceptance.mjs race and SQL readback is a representative trace.
 
 ## Host matrix
 
-| Host | Source and installation | Explicit route and resource | Maintenance and standalone | Natural routing and lifecycle |
-|---|---|---|---|---|
-| Codex 0.180.0-alpha.5.1 | PASS isolated native marketplace and full and standalone install | PASS in-session desktop worker using explicit installed files for fresh and bug routes. CLI picker BLOCKED | PASS in-session price. Standalone PASS via installed desktop files (see below) | BLOCKED natural routing and native upgrade/rollback |
-| Claude Code | PASS native marketplace 2.1.358, 12 entries discovered | BLOCKED | BLOCKED | BLOCKED |
-| Antigravity 1.6.4 | PASS portable install/removal (`work/t20-build` into `.agents/skills`); note `/skills reload` returns `error: /skills takes no arguments, got "reload"`, while `/skills` lists all 12 installed skills | PASS explicit `/start` (`expanded_commands: start`) read installed `shared/references/operations.md`, `start/references/dispatch.md`, `debugging/SKILL.md`, `onboarding/SKILL.md`, and `debugging/examples/report.md` | PASS price oracle (`work/t20-agy-price-2`) and standalone `/debugging` (`work/t20-agy-standalone-2`) reading bundled `shared/references/*` and `debugging/references/trace.md` | Natural routing (`work/t20-agy-price-natural-2`) passed oracle and loaded `start`, `debugging`, and `operations.md`, but also triggered globally installed `superpowers` skills in the user profile; explicit `/start` stayed clean. Portable lifecycle PASS |
-| OpenCode 1.18.30 | PASS portable lifecycle rehearsal and offline partial discovery | BLOCKED | BLOCKED | BLOCKED natural routing, portable lifecycle PASS |
+| Host | Installation | Explicit fresh | Explicit bug | Resources | Maintenance | Standalone | Natural | Lifecycle |
+|---|---|---|---|---|---|---|---|---|
+| Codex desktop with CLI 0.180.0-alpha.5.1 | PASS native | PASS installed start | PASS installed start | PASS | PASS price | Install PASS, execution below | BLOCKED | Native upgrade/rollback BLOCKED |
+| Codex 0.180.0 CLI + desktop worker | PASS native | N/A targeted replay | N/A targeted replay | PASS | PASS price | PASS debugging | N/A targeted replay | PASS removal |
+| Claude Code 2.1.358 | PASS native | BLOCKED | BLOCKED 429 | BLOCKED | BLOCKED | Discovery PASS, execution BLOCKED | BLOCKED | PASS standalone uninstall and marketplace removal |
+| Antigravity 1.6.4 | PASS portable | PASS B1 | PASS /start | PASS | PASS price | PASS /debugging | Price PASS with profile contamination, clean fresh BLOCKED | PASS portable |
+| OpenCode 1.18.30 | PASS portable | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | PASS portable |
 
-See [host feasibility](hosts/feasibility.md) and [commands](hosts/README.md). External live proof requires authorization for isolated synthetic sessions on each missing host, suitable installation and model access. Cross-host recovery requires two proven hosts.
+See [host history](hosts/feasibility.md) and [commands](hosts/README.md). Codex desktop evidence uses explicit installed files. CLI picker behavior remains unverified. Natural routing is reported separately.
 
 ### Candidate recheck
 
@@ -50,7 +51,28 @@ Source 79af411 remains unchanged through c738af9 (documentation only). Node 26.1
 
 Codex CLI 0.180.0 installed the debugging-only marketplace into isolated work/cx-new-home. Enabled cache matched work/cx-new-one. Desktop worker explicitly read the installed debugging SKILL.md, shared/references/operations.md and examples/report.md. In work/cx-new-price the new grouping.test.mjs reproduced Total: Rp 150000 before the formatter edit. Both tests and the external oracle passed afterward with staged and unstaged notes and the price comment intact. Native removal left the plugin list empty. See work/cx-new-{before,red,green}.log. Antigravity explicit fresh evidence is in work/t25-rally/B1-turn1.jsonl (start expansion, operations, dispatch, product discovery, domains and PRD). Both Antigravity price oracles passed again.
 
-## Integration and reproduction
+Claude Code 2.1.358 was installed locally via @anthropic-ai/claude-code in work/cc-cli. Separate CLAUDE_CONFIG_DIR profiles work/cc-profile and work/cc-solo-profile used local marketplaces work/cc-full/claude and work/cc-one/claude with project scope in sibling price fixtures. Stream init listed all 12 namespaced roles and only startup-skills:debugging respectively. The default user settings supply provider authentication. Both a plain model probe and /startup-skills:start with the price request returned HTTP 429 provider code 1113 (no available balance or resource package), before task tools ran. The clean standalone profile lacked login. No purchase. Resume with an authorized active account and the fixed [scenario prompts](../tests/scenarios/protocol.md). Repeat full and standalone in separate fresh sessions and check the oracle after removing installation metadata.
+
+T25 correction supersedes the historical closure below. The six fresh web outputs and telemetry exist. work/t25-rally-accept.mjs checks Step 4 using source regexes. Its browser checks sample widths, while API and SQLite probes cannot demonstrate the required preview callback, loser UI reset or deadline after reload. The previous 2/3 versus 0/3 counts represent that script only. Do not use its accepted-only timing as a verified comparison. Default versus pinned model, clean price controls collected separately and advance button-change instructions limit comparability. Separate research, approval wait and time through external verification are unavailable. Retain failed attempts. Recheck the protocol on retained outputs before accepting any trial, repeating only runs where missing observations cannot be recovered.
+
+All six price oracles, the Codex standalone, both Antigravity explicit prices and the T21 stale transfer passed independent replay. Price B1 raw result reported 38,709 input plus 8,971 output = 47,680 total, with 167,966 cache reads separate. Its 69.752 seconds matches summary timestamps. All 18 relative file links checked across the root README, spec, plan, ledger and host guide resolved before this update.
+
+### T25 runtime corrections
+
+Keep the original trial outputs immutable. These findings concern generated benchmark apps, distinct from work/v1-rally, whose store uses server time and a strict comparison at server/store.mjs:117.
+
+| Rally run | Step 4 runtime | Evidence |
+|---|---|---|
+| A1, A3, B2 | FAIL | At 09:59 WIB for a 10:00 start, expiry was 10:09 rather than 10:00. |
+| A2 | FAIL | Same setup, expiry was 10:04. |
+| B1 | FAIL | A verified event timestamped 1 ms before expiry arrived at expiry and confirmed the hold. server/services/paymentService.ts:159–164 used provider time. Seven of eight augmented tests passed. |
+| B3 | PASS payment probes only | 10/10 integration tests including capped deadline, delayed payment, single refund, replay after reassignment and discarded response retry. Full protocol BLOCKED pending independent preview and UI evidence. |
+
+Run `pwsh -NoProfile -File work/t25-step4-negative.ps1` for the first four failures (2026-12-30 02:59 UTC). In disposable copies of work/t25-rally/B1 and B3, copy work/t25-recheck/{arrival,payments}.test.ts to B1/tests/server/ and api.integration.test.ts to B3/tests/. Run node node_modules/vitest/vitest.mjs run tests/server/arrival.test.ts tests/server/payments.test.ts in B1 and node node_modules/tsx/dist/cli.mjs --test tests/api.integration.test.ts in B3. Logs are under work/t25-recheck. No real payment processor was involved.
+
+Full web outcome under current evidence: A three FAIL, B two FAIL and one BLOCKED. No accepted speed ranking. The [matched trial rules](../tests/scenarios/benchmark.md) prohibit pooling different manifests. Retain the prior descriptive numbers only as history. Recover missing B3 UI evidence, then repeat unmatched trials under a single frozen configuration with alternating order and feedback after preview. T25 concerns measurement quality. An individual failed trial alone does not fail the library.
+
+## Historical integration and reproduction
 
 - Clean checkout ran all 19 tests. Run `node --test tests/check.test.mjs tests/package.test.mjs tests/release.test.mjs tests/fixtures/lab.test.mjs tests/scenarios/measure.test.mjs`. Native hard links and junctions were checked with sandbox escalation. Fresh build content matched the working build.
 - Local retained agent artifacts are in ignored work/v1-rally. Run `node --test foundation.test.mjs server/api.test.mjs`, `node preview/check.mjs`, `node client/check.mjs`, `node client/live.mjs` and `node acceptance.mjs --reverse` there with Chrome and Playwright. Use the scenario protocol from a clean checkout to produce a new trial.

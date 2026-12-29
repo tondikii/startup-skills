@@ -1,4 +1,8 @@
-# Local feasibility, 2026-12-29 WIB
+# Host verification
+
+See the [current host matrix](../release-evidence.md#host-matrix) for authorized external trials and remaining gaps. The original inventory follows.
+
+## Historical local feasibility, 2026-12-29 WIB
 
 Windows, Node 26.13.0 with node:sqlite, Git, Playwright 1.66.1 and system Chrome/Edge. The [host guide](README.md) links the official platform documentation checked during this run (December 28–29). Separate installation, filesystem access, model execution and routing. The only model channel authorized is the current Codex session with native subagents. No external CLI authentication or paid model call was attempted. Model-level token and cache totals unavailable.
 

@@ -8,7 +8,7 @@ The [v1 design specification](../specs/startup-skills-v1.md) and approved brains
 
 ## Execution record
 
-Latest checkpoint (supersedes earlier status below). T20 in progress on unchanged 79af411. Codex standalone passed. Claude Code 2.1.358 installed and discovered all 12 namespaced entries. T27 awaits complete live proof. See the [host matrix](../release-evidence.md#host-matrix).
+Latest checkpoint (supersedes earlier status below). T20 BLOCKED on unchanged 79af411. Codex standalone passed. Claude Code 2.1.358 installed and discovered all 12 namespaced entries. The configured Claude provider rejected model calls with 429/1113. T27 awaits T20 and corrected T25 runtime evidence. The previous web Step 4 score used source matching. See the [host matrix](../release-evidence.md#host-matrix).
 
 Owner approved T01–T27 including local commits. The owner subsequently authorized official host CLIs and synthetic external sessions within existing quotas for T20 and T27. No publication or deployment. The original review language below is historical.
 
@@ -370,6 +370,6 @@ For each result, capture the task, case, source and package revision, host and m
 
 **Review boundary.** Approval of this document settles the proposed work breakdown. Start implementation only when the user explicitly requests it. The first execution checkpoint is T01, followed by independent feasibility, fixture and shared-procedure work.
 
-### Follow-up checkpoint
+### Historical follow-up checkpoint (superseded by the execution record)
 
 Source candidate 79af411 (`1.0.0-rc.1`) remains active. The [candidate evidence](../release-evidence.md#v1-closure-update-2026-12-29-wib) records completed T05, T07, T08, T09, T10, T21 (Codex → Antigravity cross-host transfer), T22 (owner visual review PASS), T23 (Android 11 API 30 rerun PASS; iOS = N/A per owner scope), T24 (automated restricted handoff negatives & owner visual review PASS, closing G4), and T25 (**PASS** — `price` 3x A/B and `rally` 3x A/B on `agy 1.6.4` clean profile completed with uniform external Playwright + HTTP + SQLite acceptance: Condition B 2/3 full-protocol PASS vs Condition A 0/3 full-protocol PASS), leaving T27 release readiness **BLOCKED** solely on T20 (final recheck: Claude Code CLI absent from `PATH` and standard Windows install paths; OpenCode `1.18.30` text-only `flint-v1.1-free` succeeded in 11 s, but non-interactive tool-calling `opencode run --pure --auto` on `work/t20-opencode-live` still timed out at 60–120 s with no edits).
