@@ -1,10 +1,12 @@
 # startup-skills
 
-**Give your coding agent a workflow for building and maintaining web and mobile apps.**
+**Build and maintain web and mobile apps with your own startup team of AI agents.**
 
-Describe the outcome you want. The `start` skill picks the smallest workflow that fits the job. A receipt formatting bug gets a focused regression test. A new checkout flow brings product decisions, interface design, API contracts, and end-to-end tests into the same conversation.
+Say you want to launch a badminton court booking app. A product manager helps you decide how reservations should work. A principal engineer and a designer turn those rules into an API contract and a booking flow you can try. Backend and frontend engineers build against the same contract, then QA puts two players on the integrated app to see what happens when they both reserve the last court.
 
-[Any harness](#use-any-harness) · [Quick start](#quick-start) · [Example workflow](#two-players-one-court) · [All 12 skills](#skill-directory) · [Release notes](docs/release-notes.md)
+Your lead agent coordinates the team through `start`, brings decisions back to you, and picks the smallest workflow that fits. Launching a new app can call for the whole team. Fixing a receipt formatting bug may take one engineer and a focused regression test.
+
+[Any harness](#use-any-harness) · [Quick start](#quick-start) · [Workflow](#how-it-works) · [Team roles](#meet-your-team) · [Example](#two-players-one-court) · [All 12 skills](#skill-directory) · [Release notes](docs/release-notes.md)
 
 > **1.0.0-rc.1 preview** · Verified on Codex desktop and Antigravity CLI with explicit skill invocation. [See what was tested](docs/release-evidence.md#rc1-preview-verification).
 
@@ -80,7 +82,7 @@ flowchart TD
     D --> R
     R --> A[Architecture]
     R --> U[UI/UX flows]
-    R --> Q[QA scenarios]
+    R --> Q[QA plans acceptance coverage]
     A -->|Stack chosen| F[Scaffold if needed]
     A --> C[Agree on the interface]
     U --> C
@@ -91,16 +93,31 @@ flowchart TD
     L --> FE[Frontend + tests]
     BE --> I[Integrate and review]
     FE --> I
-    I --> T[Run acceptance tests]
+    I --> T[QA verifies integrated user journeys]
+    T -->|Failure| J[Engineering fixes the issue]
+    J --> I
     B --> X[Add regression test and fix]
     X --> V[Inspect diff and verify]
     V --> E([Report evidence and gaps])
-    T --> E
+    T -->|Evidence and open checks| E
 ```
 
-**Read parallel branches as opportunities.** Architecture, user flows, and QA scenarios can take shape together. Once the contract is stable and file ownership is clear, authorized subagents can build both sides in parallel. A single agent can use the same [handoffs](skills/start/references/dispatch.md) in sequence.
+For a feature, follow the branches affected by the change. For a design review or another focused request, go straight to the [specialist](#skill-directory) and stop at the requested deliverable.
 
-For a feature, follow only the affected branches. For a design review or another focused request, go straight to the [specialist](#skill-directory) and stop at the requested deliverable.
+## Meet your team
+
+| Role | What they own |
+| --- | --- |
+| Lead agent · `start` | Routes the work, coordinates handoffs, and brings decisions and verification results back to you. |
+| Product manager · `product-discovery` | Clarifies who the app is for, the rules it must follow, and how you will know it works. |
+| Principal engineer · `architecture` | Chooses a stack that fits the app, owns shared technical contracts, and defines what the foundation needs. |
+| UI/UX designer · `ui-ux-design` | Maps user journeys and recovery states, then creates a reviewable preview with components engineers can reuse. |
+| Backend engineer · `backend-engineering` | Builds the service and data behavior, with tests for server rules and the API contract. |
+| Frontend engineer · `frontend-engineering` | Builds and connects the interface, with tests for client behavior and recovery states. |
+| Code reviewer · `code-review` | Examines significant changes for defects that could affect users or existing callers. |
+| QA engineer · `qa-engineering` | Plans acceptance coverage early. Once BE and FE are integrated, runs end-to-end journeys, reports reproducible failures to engineering, and retests fixes before reporting the evidence and any gaps. |
+
+When the harness supports delegation and you authorize it, the lead agent can assign these roles to subagents. Architecture, UI/UX, and QA coverage can start together once product rules are clear. Backend and frontend can work at the same time once they share a stable contract, have the inputs they need, and own separate files. On a single-agent harness, the lead agent follows the same [handoffs](skills/start/references/dispatch.md) in sequence.
 
 ## Use any harness
 
@@ -127,7 +144,7 @@ Imagine two players tapping **Reserve** for the last court at 7 PM. What should 
 | [Engineering](skills/planning/examples/slices.md) | Backend tests race two requests against storage. Frontend tests exercise the same conflict response with a fixture. Both teams share the contract. |
 | [QA](skills/qa-engineering/references/journeys.md) | Two real sessions compete for the slot. Check that storage has one owner and the other player can book a different court. |
 
-Architecture, design, and test planning can begin together once the product rules are clear. With authorized subagents, backend and frontend can work in parallel once they agree on the contract and own separate files. A single agent can follow the same handoffs sequentially. Both paths meet at the integrated test.
+The integrated test is where QA checks what the two engineers delivered together. If the second player sees an error but can still confirm the unavailable slot, QA sends engineering a reproduction, then reruns the journey after the fix.
 
 For a small, reversible fix, the agent can go straight from reproduction to repair and verification. If the receipt bug changes the amount charged, the [risk and approval rules](references/operations.md#scope-and-decisions) call for a closer look.
 
