@@ -39,7 +39,7 @@ Verify the installed version, then use [namespaced invocation](https://code.clau
 
 ## Antigravity
 
-Check `agy --version`. Install [workspace skills](https://antigravity.google/docs/skills/) into `.agents/skills` with the portable procedure below using host `antigravity`. In the CLI use `/skills reload`, then `/start` or `/debugging`. The App also supports slash invocation. Check the selected skill and linked files. Do not use print-mode flags disabling slash expansion. If a command is hidden, inspect personal skills and customization limits before starting a new conversation.
+Check `agy --version`. Install [workspace skills](https://antigravity.google/docs/skills/) into `.agents/skills` with the portable procedure below using host `antigravity`. In `agy 1.6.4` CLI, `/skills` lists discovered skills directly (`/skills reload` returns `error: /skills takes no arguments, got "reload"`). Invoke `/start` or `/debugging`. The App also supports slash invocation. Check the selected skill and linked files. Do not use print-mode flags disabling slash expansion. If a command is hidden, inspect personal skills and customization limits before starting a new conversation.
 
 ## OpenCode
 
