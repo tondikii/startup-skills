@@ -35,3 +35,5 @@ In your application workspace, invoke the skill and describe the outcome you wan
 See the [preview notes](docs/release-notes.md) and [verification record](docs/release-evidence.md#rc1-preview-verification). T20, T25 and T27 remain BLOCKED. Claude Code and OpenCode have partial evidence and are outside this preview.
 
 Canonical sources live in `skills/` and `references/`. Run `node scripts/check.mjs` with Node 26 to validate the resource graphs. See the [design specification](docs/specs/startup-skills-v1.md) and [implementation plan](docs/plans/startup-skills-v1-implementation.md) for development context.
+
+The default `main` branch contains the current preview and its development history. Earlier experiments are preserved in the [pre-rebuild archive](https://github.com/tondikii/startup-skills/tree/archive/pre-rebuild). The `rebuild` branch records the preview preparation work.
