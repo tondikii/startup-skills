@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
+import {checkRuntime} from './runtime.mjs'
 import assert from 'node:assert/strict'
 
 const stats = values => {
@@ -17,6 +18,10 @@ export function aggregate(records){
     assert(!seen.has(row.id),'Duplicate run')
     seen.add(row.id)
     assert(['PASS','FAIL','BLOCKED','N/A'].includes(row.result))
+    if(row.scenario==='rally' && row.result==='PASS'){
+      assert.ok(row.runtime,'Rally PASS requires runtime evidence')
+      checkRuntime(row.runtime)
+    }
     const wallMs=Date.parse(row.end)-Date.parse(row.start)
     assert(valid(wallMs),'Invalid interval')
     for(const k of metrics) assert(row[k]===null||valid(row[k]),k)

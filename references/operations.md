@@ -20,7 +20,7 @@ Prefer existing indexes. For new projects use docs/product/PRD.md, docs/architec
 
 ## Handoff and gates
 
-Send objective, canonical pointers with stable IDs, decisions and constraints, open items with impact, requested output and proof. Validate as consumer before accepting. Retrieve missing facts locally. Return material ambiguity to its owner. Example: "Expose history for AC-8 per PRD §History. Only owner's records via listMine v2. Design F4 provides HistoryList(items,onRetry). Provider selection blocks payment only. Frontend owns history/, prove refresh and denied access in integrated tests." Quick example: "Correct price display in format(), retain numeric totals, prove with receipt regression."
+Send objective, canonical pointers with stable IDs, decisions and constraints, open items with impact, requested output and proof. For a high-risk rule, carry one distinguishing input and expected effect under its ID from decision to verification. As consumer, check whether a plausible wrong implementation could pass the proposed proof. If so, refine that check before accepting. Retrieve missing facts locally. Return material ambiguity to its owner. Example: "Expose history for AC-8 per PRD §History. Only owner's records via listMine v2. Design F4 provides HistoryList(items,onRetry). Provider selection blocks payment only. Frontend owns history/, prove refresh and denied access in integrated tests." Quick example: "Correct price display in format(), retain numeric totals, prove with receipt regression."
 
 | Gate | Required evidence per affected slice |
 |---|---|

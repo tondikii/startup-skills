@@ -6,7 +6,7 @@ Select the subsections touching the proposed change. For each risk, find a pair 
 
 - Define the unit being allocated, who publishes it, capacity, start and end boundaries, local display zone, booking horizon and visibility. For adjacent windows decide whether the common endpoint counts as overlap. For recurring local hours walk through a missing or repeated clock hour. Require an unambiguous way to identify each occurrence.
 - Compare what a guest sees, what an eligible member can request, and when an operator can withdraw supply. Is viewing an offer a guarantee? At what event do price and entitlement become binding? Ask about operator closure during a hold and after confirmation.
-- Draw paths through offered, held, confirmed, released and completed where applicable. For each release define exactly when the next claimant becomes eligible, even if cleanup is delayed. For capacity one, ask the owner what two simultaneous callers observe and whether a waiting list exists.
+- Draw paths through offered, held, confirmed, released and completed where applicable. If a temporary right overlaps a fixed cutoff, compare a full term with one granted just before the cutoff. Decide whether to shorten, reject or honor the full term and what happens to pending operations. For each release define exactly when the next claimant becomes eligible, even if cleanup is delayed. For capacity one, ask the owner what two simultaneous callers observe and whether a waiting list exists.
 - For rescheduling, compare cancellation plus purchase with a protected move. Pin the cutoff, actor, pricing delta and outcome if allocation fails. Verify both original and destination records. Test an exact cutoff and an occupied destination independently.
 
 ## Payment and uncertainty
