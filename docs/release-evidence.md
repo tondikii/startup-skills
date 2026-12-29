@@ -1,6 +1,6 @@
 # v1 candidate evidence
 
-Candidate 1.0.0-rc.1 at 79af411. Windows, Node 26.13.0, SQLite 3.54.0, Chrome 159, Codex in-session workers. Exact model identifier and aggregate token telemetry unavailable. No external model sessions authorized.
+Candidate 1.0.0-rc.1 at 79af411. Windows, Node 26.13.0, SQLite 3.54.0, Chrome 159, Codex in-session workers. Exact model identifier and aggregate token telemetry unavailable. External synthetic host probes subsequently authorized. Earlier checkpoints below preserve the evidence available at each stage.
 
 ## Task and gate ledger
 
@@ -37,12 +37,18 @@ G1 approved for Rally, G2 contract consumed by two engineers, G3 clean local run
 
 | Host | Source and installation | Explicit route and resource | Maintenance and standalone | Natural routing and lifecycle |
 |---|---|---|---|---|
-| Codex 0.180.0-alpha.5.1 | PASS isolated native marketplace and full and standalone install | PASS in-session desktop worker using explicit installed files for fresh and bug routes. CLI picker BLOCKED | PASS in-session price. Standalone behavior BLOCKED | BLOCKED natural routing and native upgrade/rollback |
-| Claude Code | PASS generated native artifacts, CLI unavailable | BLOCKED | BLOCKED | BLOCKED |
+| Codex 0.180.0-alpha.5.1 | PASS isolated native marketplace and full and standalone install | PASS in-session desktop worker using explicit installed files for fresh and bug routes. CLI picker BLOCKED | PASS in-session price. Standalone PASS via installed desktop files (see below) | BLOCKED natural routing and native upgrade/rollback |
+| Claude Code | PASS native marketplace 2.1.358, 12 entries discovered | BLOCKED | BLOCKED | BLOCKED |
 | Antigravity 1.6.4 | PASS portable install/removal (`work/t20-build` into `.agents/skills`); note `/skills reload` returns `error: /skills takes no arguments, got "reload"`, while `/skills` lists all 12 installed skills | PASS explicit `/start` (`expanded_commands: start`) read installed `shared/references/operations.md`, `start/references/dispatch.md`, `debugging/SKILL.md`, `onboarding/SKILL.md`, and `debugging/examples/report.md` | PASS price oracle (`work/t20-agy-price-2`) and standalone `/debugging` (`work/t20-agy-standalone-2`) reading bundled `shared/references/*` and `debugging/references/trace.md` | Natural routing (`work/t20-agy-price-natural-2`) passed oracle and loaded `start`, `debugging`, and `operations.md`, but also triggered globally installed `superpowers` skills in the user profile; explicit `/start` stayed clean. Portable lifecycle PASS |
 | OpenCode 1.18.30 | PASS portable lifecycle rehearsal and offline partial discovery | BLOCKED | BLOCKED | BLOCKED natural routing, portable lifecycle PASS |
 
 See [host feasibility](hosts/feasibility.md) and [commands](hosts/README.md). External live proof requires authorization for isolated synthetic sessions on each missing host, suitable installation and model access. Cross-host recovery requires two proven hosts.
+
+### Candidate recheck
+
+Source 79af411 remains unchanged through c738af9 (documentation only). Node 26.13.0 catalog check and all 19 repository tests passed with Windows link permissions. Fresh full output work/cc-full matched work/t20-build (git diff --no-index with core.autocrlf=false). Rally foundation and server tests passed 16/16.
+
+Codex CLI 0.180.0 installed the debugging-only marketplace into isolated work/cx-new-home. Enabled cache matched work/cx-new-one. Desktop worker explicitly read the installed debugging SKILL.md, shared/references/operations.md and examples/report.md. In work/cx-new-price the new grouping.test.mjs reproduced Total: Rp 150000 before the formatter edit. Both tests and the external oracle passed afterward with staged and unstaged notes and the price comment intact. Native removal left the plugin list empty. See work/cx-new-{before,red,green}.log. Antigravity explicit fresh evidence is in work/t25-rally/B1-turn1.jsonl (start expansion, operations, dispatch, product discovery, domains and PRD). Both Antigravity price oracles passed again.
 
 ## Integration and reproduction
 

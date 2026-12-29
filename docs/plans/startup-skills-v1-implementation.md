@@ -4,11 +4,13 @@
 
 Build a fresh English skill library that takes a web or mobile product from a brief to a verified application and handles small fixes with little overhead. A user should be able to switch sessions or hosts and continue from project artifacts. The strongest test is whether a fresh agent can consume the previous role's work, make the right decision, and demonstrate the result.
 
-The [v1 design specification](../specs/startup-skills-v1.md) and approved brainstorming decisions govern this plan. **Sections 9–11 are approved**, including the knowledge layers, language policy, distributions and evidence requirements. Their earlier proposal labels reflect the timing of the draft. This plan awaits review. Execution, staging, commits and external runs require the applicable authorization.
+The [v1 design specification](../specs/startup-skills-v1.md) and approved brainstorming decisions govern this plan. **Sections 9–11 are approved**, including the knowledge layers, language policy, distributions and evidence requirements. Their earlier proposal labels reflect the timing of the draft. The plan is approved. Execution, staging, commits and external runs require the applicable authorization.
 
 ## Execution record
 
-Owner approved T01–T27 including local commits. Only local tests and in-session Codex agents are authorized for model evaluation. No external model CLI calls, publication or deployment. The original review language below is historical.
+Latest checkpoint (supersedes earlier status below). T20 in progress on unchanged 79af411. Codex standalone passed. Claude Code 2.1.358 installed and discovered all 12 namespaced entries. T27 awaits complete live proof. See the [host matrix](../release-evidence.md#host-matrix).
+
+Owner approved T01–T27 including local commits. The owner subsequently authorized official host CLIs and synthetic external sessions within existing quotas for T20 and T27. No publication or deployment. The original review language below is historical.
 
 - T01 PASS. Starting c02cd59 tracked only .gitignore. Scoped commit 819c354 preserved both approved inputs. Detached work/v1-clean contained exactly three tracked files. Archive ce0b460 untouched.
 - T02 inventory and host notes in [host guide](../hosts/README.md). Live checks tracked separately.
