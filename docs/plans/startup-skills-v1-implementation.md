@@ -8,7 +8,7 @@ The [v1 design specification](../specs/startup-skills-v1.md) and approved brains
 
 ## Execution record
 
-Latest checkpoint (supersedes earlier status below). T20 BLOCKED on unchanged 79af411. Codex standalone passed. Claude Code 2.1.358 installed and discovered all 12 namespaced entries. The configured Claude provider rejected model calls with 429/1113. OpenCode loaded start and debugging separately, then live completion was blocked by free limits and an expired Go key. T27 awaits T20 and comparable T25 baselines. Runtime replay corrected the source-based Step 4 score. B1 failed delayed delivery and B3 failed browser conflict recovery. Neither condition has an accepted web run. See the [host matrix](../release-evidence.md#host-matrix).
+Latest checkpoint (supersedes earlier status below). The scoped Codex and Antigravity preview is ready on tested package source `c761d77`. T20, T25 and T27 remain BLOCKED. Historical Rally acceptance is 0/3 per condition. Corrected isolated B1 payment and B3 conflict results are regression evidence. See the [preview verification](../release-evidence.md#rc1-preview-verification) for current host results and provider limits.
 
 Owner approved T01–T27 including local commits. The owner subsequently authorized official host CLIs and synthetic external sessions within existing quotas for T20 and T27. No publication or deployment. The original review language below is historical.
 
@@ -18,7 +18,7 @@ Owner approved T01–T27 including local commits. The owner subsequently authori
 - T05–T16 sources in 3cc4290. T06 Quick price repair passed in an isolated app using explicit installed files. Other behavioral checks in progress. T17 awaits both engineers. T18–T19 local package build and 18 tests passed including interrupted portable transitions.
 - T20–T25 in progress or blocked by host access. T26 [protocol only](../../tests/scenarios/benchmark.md). No reference workflows invoked. T27 open. Resume by checking branch, installed content and observations before using prior evidence.
 
-The current T01–T27 verdicts, reproduction commands, limitations and recovery actions are in [candidate evidence](../release-evidence.md). At source candidate 79af411, release readiness is BLOCKED. Resume with the open rows in that ledger.
+The T01–T27 verdicts, reproduction commands, limitations and recovery actions are in [candidate evidence](../release-evidence.md). Resume with the open rows in that ledger.
 
 ## Review map
 

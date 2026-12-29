@@ -1,6 +1,24 @@
 # v1 candidate evidence
 
-Candidate 1.0.0-rc.1 at 79af411. Windows, Node 26.13.0, SQLite 3.54.0, Chrome 159, Codex in-session workers. Exact model identifier and aggregate token telemetry unavailable. External synthetic host probes subsequently authorized. Earlier checkpoints below preserve the evidence available at each stage.
+## RC1 preview verification
+
+**Decision: ready for a scoped Codex and Antigravity preview.** The tested package source is `c761d77` on `rebuild`. The release documentation commit changes only Markdown outside the packaged resource graph. T20, T25 and T27 remain **BLOCKED**. The [release notes](release-notes.md) define the preview scope.
+
+| Check | Result |
+|---|---|
+| Clean source and packaging | PASS. Archived `c761d77` with Git, checked all 12 resource graphs and ran all 20 repository tests with Node 26.13.0 on Windows. The sandbox denied the hard-link control in the first run; the unrestricted archive run passed. Full and standalone were built from that archive. A second full build matched the first byte for byte. |
+| Codex desktop with CLI 0.180.0 | PASS for explicit installed-file execution. Native local marketplace installations in separate clean profiles returned version 1.0.0-rc.1 and both plugin caches matched the build. This desktop session explicitly used installed `start` and its linked `operations.md` for the full edition, and installed `debugging`, `operations.md` and `examples/report.md` for standalone. Both fresh price fixtures went red then green through the receipt caller and passed the independent oracle with existing edits preserved. Clean CLI model execution returned “Not logged in.” The CLI picker and natural routing remain unverified. |
+| Antigravity CLI 1.6.5 | PASS for explicit invocation. Installed full and standalone into separate clean fixture workspaces. Traces recorded `/start` and `/debugging` expansion respectively, separate reads of installed `operations.md`, and a standalone read of `examples/report.md`. Both receipt regressions went red then green and passed the external oracle after portable removal. Headless command approval initially blocked testing. Fresh retries used a session-only allowance for `node --test`. The unrelated global plugin was disabled during trials and restored afterward. |
+| Claude Code 2.1.358 | Partial historical evidence. Native install and discovery passed for twelve namespaced roles and the standalone debugging role. The configured provider rejected calls with HTTP 429/1113 (no balance or resource package); the isolated standalone profile lacked login. Live resource use and task completion remain BLOCKED. |
+| OpenCode | Partial historical evidence. Portable setup and skill-tool results for `start` (1.18.30) and `debugging` (1.19.6) passed. No linked-file read or completed task was verified. Recorded failures include HTTP 429 free quota, HTTP 401 expired OpenCode Go credentials, shell syntax errors and memory/timeouts. See [diagnostics](#opencode-diagnostics). |
+
+Reproduce repository checks with `node scripts/check.mjs` and `node --test tests/*.test.mjs tests/fixtures/*.test.mjs tests/scenarios/*.test.mjs`. Build and install each edition using the [host guide](hosts/README.md). Use fresh `price` seeds and the [fixed price case](../tests/scenarios/protocol.md), then run `node tests/fixtures/lab.mjs check APP` after removing portable install metadata. Local traces, outputs and oracle results are under `work/rc-c761d77`; credentials and raw provider logs stay local.
+
+The [capability audit](audits/v1/capability-quality-audit.md) records the corrected isolated Rally copies. B1 passed **9/9** payment and timing tests using strict server-arrival time and one durable refund instruction after replay. B3 passed the two-browser conflict check with HTTP 201/409, one persisted owner, visible loser feedback, cleared selection and disabled confirmation before explicit second-slot selection. Reload and payment also passed. These are regression results. Attempts to rerun the two isolated probes during this release pass failed to start or complete the Node process, so the audit results are reused. Earlier Android and owner visual checks remain historical. No new benchmark trials were needed for the preview. Rally remains **0/3 for A and 0/3 for B** and there is no accepted timing comparison.
+
+## Historical candidate evidence
+
+The following checkpoints refer to 79af411 unless specified. Windows, Node 26.13.0, SQLite 3.54.0, Chrome 159, Codex in-session workers. Exact model identifier and aggregate token telemetry unavailable.
 
 ## Task and gate ledger
 
@@ -172,4 +190,4 @@ Executed on Windows, Node `26.13.0`, candidate `1.0.0-rc.1` (`79af411`, installe
   - **Prior unavailable attempts retained per protocol (`work/t25-rally/failed-attempts/`)**:
     - `A3` (first attempt): turn 1 completed (607.576 s, 43 tool calls; 13,077 non-cached, 300,631 cache read, 62,734 output), turn 2 failed with `unknown model key MODEL_PLACEHOLDER_M559: model not found`.
     - `B3` (first attempt): failed immediately (14.965 s, 0 tool calls, 0 tokens, no app files) with `plan model not specified; you must specify a valid model`.
-  - **Verdict**: T25 is **PASS** (both 3x A/B `price` and 3x A/B `rally` matched baselines completed with uniform external acceptance and full telemetry/retention). T27 remains **BLOCKED** solely on T20 (Claude Code & OpenCode).
+- **Superseded verdict**: This checkpoint originally marked T25 as PASS using the earlier evaluator. The [runtime corrections](#t25-runtime-corrections) set Rally acceptance to 0/3 per condition. T25 and T27 remain BLOCKED.

@@ -1,5 +1,7 @@
 # Local distribution and recovery
 
+The [1.0.0-rc.1 preview](../release-notes.md) covers Codex and Antigravity. The Claude Code and OpenCode procedures are retained for experimental verification. See the [current evidence](../release-evidence.md#rc1-preview-verification) before choosing a host.
+
 Build from the checkout root with Node 26. The build only needs Node core modules. Choose a new output directory under an existing parent. For a fresh checkout create `dist` first. Keep the previous artifact for rollback. The second command below builds a standalone role, substitute any approved ID. Use `--partial` only during authoring. Never promote a partial build.
 
 ```sh
@@ -23,7 +25,7 @@ codex plugin marketplace add ./dist/full/codex --json
 codex plugin add startup-skills@startup-local --json
 ```
 
-Inspect the returned version and installedPath. In a fresh CLI session use [the skills picker](https://learn.chatgpt.com/docs/build-skills) via `/skills` or type `$` and select the plugin's start skill (debugging for the standalone example). Check its resolved path rather than guessing a namespace. In the ChatGPT desktop selector use `@`. If natural routing fails, select explicitly. For removal run `codex plugin remove startup-skills@startup-local --json` then `codex plugin marketplace remove startup-local --json`. For local updates or rollback remove and re-add from the new or previous local folder. Keep other marketplaces untouched. Reinstall after a failed refresh and confirm the cache version.
+Inspect the returned version and `installedPath`. In Codex desktop, explicitly ask Codex to read `<installedPath>/skills/start/SKILL.md` and follow its linked resources. For the standalone example use `skills/debugging/SKILL.md`. This path-based procedure was exercised for the preview. In an authenticated CLI session the [skills picker](https://learn.chatgpt.com/docs/build-skills) is an additional entry point whose invocation remains unverified here. For removal run `codex plugin remove startup-skills@startup-local --json` then `codex plugin marketplace remove startup-local --json`. For local updates or rollback remove and re-add from the new or previous local folder. Keep other marketplaces untouched. Reinstall after a failed refresh and confirm the cache version.
 
 ## Claude Code
 
@@ -42,6 +44,8 @@ Verify the installed version, then use [namespaced invocation](https://code.clau
 ## Antigravity
 
 Check `agy --version`. Install [workspace skills](https://antigravity.google/docs/skills/) into `.agents/skills` with the portable procedure below using host `antigravity`. In `agy 1.6.4` CLI, `/skills` lists discovered skills directly (`/skills reload` returns `error: /skills takes no arguments, got "reload"`). Invoke `/start` or `/debugging`. The App also supports slash invocation. Check the selected skill and linked files. Do not use print-mode flags disabling slash expansion. If a command is hidden, inspect personal skills and customization limits before starting a new conversation.
+
+In headless `agy 1.6.5`, a command that needs interactive approval is denied. Run interactively or use a session-only `--settings` allowance for the exact test command in a disposable workspace. Confirm slash expansion, the supporting file read and the test result in the session output.
 
 ## OpenCode
 
