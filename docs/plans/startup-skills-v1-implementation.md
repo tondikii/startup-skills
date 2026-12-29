@@ -8,7 +8,7 @@ The [v1 design specification](../specs/startup-skills-v1.md) and approved brains
 
 ## Execution record
 
-Latest checkpoint (supersedes earlier status below). The scoped Codex and Antigravity preview is ready on tested package source `c761d77`. T20, T25 and T27 remain BLOCKED. Historical Rally acceptance is 0/3 per condition. Corrected isolated B1 payment and B3 conflict results are regression evidence. See the [preview verification](../release-evidence.md#rc1-preview-verification) for current host results and provider limits.
+Latest checkpoint (supersedes earlier status below). The scoped Codex and Antigravity preview is ready on tested package source `c761d77` (rewritten as `cef8064` with an identical Git tree). T20, T25 and T27 remain BLOCKED. Historical Rally acceptance is 0/3 per condition. Corrected isolated B1 payment and B3 conflict results are regression evidence. See the [preview verification](../release-evidence.md#rc1-preview-verification) for current host results and provider limits.
 
 Owner approved T01–T27 including local commits. The owner subsequently authorized official host CLIs and synthetic external sessions within existing quotas for T20 and T27. No publication or deployment. The original review language below is historical.
 
