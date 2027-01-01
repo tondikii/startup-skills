@@ -6,6 +6,25 @@ import path from 'node:path'
 import {check,ids} from '../scripts/check.mjs'
 import {build,roots,version} from '../scripts/package.mjs'
 
+for (const id of ids) {
+  test('direct installation in an empty project: ' + id, t => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-'))
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+    const folder = 'skills/' + id
+    fs.cpSync(folder, path.join(root, folder), { recursive: true })
+    const graph = check(root, true)
+    assert.deepEqual([...graph.keys()], [id])
+    const files = graph.get(id)
+    assert(files.has(folder + '/shared/references/operations.md'))
+    for (const file of files) {
+      if (!file.startsWith(folder + '/shared/')) continue
+      const original = file.slice((folder + '/shared/').length)
+      assert.equal(fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n'),
+        fs.readFileSync(original, 'utf8').replaceAll('\r\n', '\n'), file)
+    }
+  })
+}
+
 test('real catalog and all standalone editions include approval policy in isolation',t=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'release-'))
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}))

@@ -1,6 +1,6 @@
 # Install and manage startup-skills
 
-For a first install, follow the [quick start](../../README.md#quick-start). This guide covers standalone builds, verification, updates, and recovery for the [1.0.0-rc.1 preview](../release-notes.md).
+For a first install, follow the [installation instructions](../../README.md#installation). This guide covers standalone builds, verification, updates, and recovery for the [1.0.0-rc.1 preview](../release-notes.md).
 
 | Host | Where skills live | How to start | Verification |
 | --- | --- | --- | --- |
@@ -10,6 +10,12 @@ For a first install, follow the [quick start](../../README.md#quick-start). This
 | [OpenCode](#opencode) | Application `.opencode/skills` | Ask the agent to load `start` | Experimental, partial execution |
 
 See the [verification record](../release-evidence.md#rc1-preview-verification) for tested versions and provider limitations.
+
+## Direct installation checks
+
+Ask the agent to report the installed SKILL.md path and quote the default mode from its linked shared/references/operations.md. Expect Balanced. Check the path against the selected project or profile. Avoid parallel installs in shared discovery directories.
+
+Maintainers should edit shared guidance in references/ and refresh the corresponding shared/references/ files in each consuming skill. Run node --test before publishing. The host procedures below apply to local preview bundles.
 
 ## Universal bundle
 

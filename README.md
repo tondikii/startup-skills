@@ -6,7 +6,7 @@ Say you want to launch a badminton court booking app. A product manager helps yo
 
 Your lead agent coordinates the team through `start`, brings decisions back to you, and picks the smallest workflow that fits. Launching a new app can call for the whole team. Fixing a receipt formatting bug may take one engineer and a focused regression test.
 
-[Any harness](#use-any-harness) · [Quick start](#quick-start) · [Workflow](#how-it-works) · [Team roles](#meet-your-team) · [Example](#two-players-one-court) · [All 12 skills](#skill-directory) · [Release notes](docs/release-notes.md)
+[Any harness](#use-any-harness) · [Installation](#installation) · [Workflow](#how-it-works) · [Team roles](#meet-your-team) · [Example](#two-players-one-court) · [All 12 skills](#skill-directory) · [Release notes](docs/release-notes.md)
 
 > **1.0.0-rc.1 preview** · Verified on Codex desktop and Antigravity CLI with explicit skill invocation. [See what was tested](docs/release-evidence.md#rc1-preview-verification).
 
@@ -22,51 +22,24 @@ Your lead agent coordinates the team through `start`, brings decisions back to y
 
 You can start in an existing repository even if it has never used these skills. The agent reads local conventions, current changes, and the resources relevant to the task. Project configuration is optional.
 
-## Quick start
+## Installation
 
-Use **Git and Node.js 26** to build the tagged preview in a fresh checkout. The build uses only Node core modules. Keep this checkout separate from your application.
+Choose **one installation method per harness** to avoid duplicate skills. [Remove an earlier preview](docs/hosts/README.md) before switching.
 
-```sh
-git clone --branch v1.0.0-rc.1 --depth 1 https://github.com/tondikii/startup-skills.git
-cd startup-skills
-mkdir dist
-node scripts/check.mjs
-node scripts/package.mjs dist/full
-```
+### Codex, Antigravity CLI, Claude Code, GitHub Copilot, Gemini CLI and OpenCode
 
-Choose one host below. Run the install commands from the checkout, then open **your application** in the host.
-
-### Codex
+Use the [skills CLI](https://github.com/vercel-labs/skills) from your application directory with Git and Node.js. Select your harness and choose one, several or all 12 skills. Select project scope to install in your app.
 
 ```sh
-codex plugin marketplace add ./dist/full/codex --json
-codex plugin add startup-skills@startup-local --json
+npx skills@latest add tondikii/startup-skills
 ```
 
-Copy `installedPath` from the result. In Codex desktop, replace the placeholder in this prompt with that path.
+Open a fresh session in your app. No setup skill is required.
 
-```text
-Read <installedPath>/skills/start/SKILL.md and follow its linked resources.
-Inspect this app's booking flow. Show me where two users could claim
-the same slot and propose a regression test. Stop before editing.
-```
+- **With start** — “Use start to plan a badminton booking app. Ask me how to handle simultaneous reservations.”
+- **With debugging alone** — “Use debugging to investigate why two players can reserve the last court. Read the linked tracing guide and reproduce the issue first.”
 
-### Antigravity
-
-Close Antigravity and replace the example path with your existing application directory.
-
-```sh
-node scripts/portable.mjs antigravity "/absolute/path/to/your-app" - dist/full
-```
-
-Reopen the app, check `/skills`, and try the same task.
-
-```text
-/start Inspect this app's booking flow. Show me where two users could
-claim the same slot and propose a regression test. Stop before editing.
-```
-
-**Want just one skill?** Build `node scripts/package.mjs dist/one debugging` and substitute `dist/one` for `dist/full` during installation. Invoke `debugging` directly. Full and standalone editions share an ID. [Switch editions, update, or uninstall](docs/hosts/README.md).
+To update, repeat the installation with the same scope and selection. Check the destination before confirming replacement. For offline bundles, see the [host guide](docs/hosts/README.md).
 
 ## How it works
 

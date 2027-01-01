@@ -1,0 +1,6 @@
+{
+  "name": "startup-skills",
+  "version": "1.0.0-rc.1",
+  "description": "Coordinate discovery, design, engineering and verification for web and mobile applications.",
+  "skills": "./skills/"
+}

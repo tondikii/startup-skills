@@ -1,0 +1,13 @@
+{
+  "name": "startup-skills",
+  "owner": {
+    "name": "tondikii"
+  },
+  "plugins": [
+    {
+      "name": "startup-skills",
+      "source": "./",
+      "description": "Coordinate discovery, design, engineering and verification for web and mobile applications."
+    }
+  ]
+}
